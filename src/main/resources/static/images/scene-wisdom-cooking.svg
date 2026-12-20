@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" fill="none">
+  <rect width="400" height="260" rx="20" fill="#FDF3E3"/>
+  <path d="M90 185c0-42 48-70 110-70s110 28 110 70H90z" fill="#1E5649" opacity="0.16"/>
+  <!-- Open book & recipe pot -->
+  <rect x="85" y="90" width="105" height="90" rx="10" fill="#FFFDF8" stroke="#C97B1E" stroke-width="3"/>
+  <line x1="137" y1="90" x2="137" y2="180" stroke="#C97B1E" stroke-width="2"/>
+  <line x1="98" y1="115" x2="126" y2="115" stroke="#7A9B8E" stroke-width="3" stroke-linecap="round"/>
+  <line x1="98" y1="132" x2="126" y2="132" stroke="#7A9B8E" stroke-width="3" stroke-linecap="round"/>
+  <line x1="148" y1="115" x2="176" y2="115" stroke="#D86B55" stroke-width="3" stroke-linecap="round"/>
+  <line x1="148" y1="132" x2="176" y2="132" stroke="#D86B55" stroke-width="3" stroke-linecap="round"/>
+  <!-- Warm cooking pot -->
+  <ellipse cx="275" cy="170" rx="52" ry="22" fill="#D86B55"/>
+  <rect x="223" y="138" width="104" height="32" rx="10" fill="#D86B55"/>
+  <ellipse cx="275" cy="138" rx="52" ry="12" fill="#E8917E"/>
+  <path d="M255 114c-6-10 6-18 0-28M275 110c-6-10 6-18 0-28M295 114c-6-10 6-18 0-28" stroke="#C97B1E" stroke-width="3" stroke-linecap="round"/>
+</svg>

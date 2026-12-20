@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>TimeBank Seva — Complete Java & Viva Study Guide</title>
+<style>
+  @page {
+    size: A4;
+    margin: 16mm 14mm 16mm 14mm;
+    @bottom-center {
+      content: "TimeBank Seva — Java OOP & Viva Study Guide  |  Page " counter(page) " of " counter(pages);
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 8.5pt;
+      color: #6B5D80;
+    }
+  }
+  @page :first {
+    margin: 0;
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #1A1230;
+    background: #FFFFFF;
+    line-height: 1.5;
+    font-size: 9.8pt;
+    margin: 0;
+  }
+
+  /* Cover Page */
+  .cover {
+    width: 100%;
+    min-height: 296mm;
+    background: linear-gradient(155deg, #2D1E4F 0%, #432C7A 48%, #C84B31 100%);
+    color: #FFF8F0;
+    padding: 46mm 24mm 26mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+  }
+  .cover-badge {
+    display: inline-block;
+    background: #FFB703;
+    color: #1A1230;
+    font-weight: 800;
+    font-size: 9.5pt;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border-radius: 999px;
+    border: 2px solid #1A1230;
+    margin-bottom: 18px;
+  }
+  .cover h1 {
+    font-family: Georgia, serif;
+    font-size: 42pt;
+    margin: 0 0 10px;
+    color: #FFFFFF;
+    line-height: 1.08;
+  }
+  .cover .tagline {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 18pt;
+    color: #FFD166;
+    margin-bottom: 22px;
+  }
+  .cover .subtitle {
+    font-size: 13pt;
+    color: #F3ECFF;
+    max-width: 155mm;
+    line-height: 1.55;
+    margin-bottom: 30px;
+  }
+  .cover-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .cover-card {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 13px 16px;
+  }
+  .cover-card strong { display: block; color: #FFB703; font-size: 10.5pt; margin-bottom: 3px; }
+  .cover-card span { font-size: 9.2pt; color: #F5EEFF; }
+  .cover-footer {
+    border-top: 1px solid rgba(255,255,255,0.28);
+    padding-top: 14px;
+    font-size: 9.5pt;
+    color: #E8DFFC;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Headings & Sections */
+  h2.chapter {
+    font-family: Georgia, serif;
+    font-size: 17pt;
+    color: #2D1E4F;
+    border-bottom: 3px solid #E84D2F;
+    padding-bottom: 5px;
+    margin: 22px 0 12px;
+    page-break-after: avoid;
+  }
+  .chapter-num {
+    display: inline-block;
+    background: #2D1E4F;
+    color: #FFB703;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 8.5pt;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 6px;
+    margin-right: 8px;
+    vertical-align: middle;
+    letter-spacing: 0.8px;
+  }
+  h3 {
+    font-family: Georgia, serif;
+    font-size: 12pt;
+    color: #0B6E69;
+    margin: 14px 0 5px;
+    page-break-after: avoid;
+  }
+  p { margin: 5px 0 8px; }
+  ul, ol { margin: 4px 0 9px; padding-left: 19px; }
+  li { margin-bottom: 3px; }
+
+  .page-break { page-break-before: always; }
+  .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+
+  /* Boxes & Callouts */
+  .box {
+    border: 1.5px solid #2D1E4F;
+    border-radius: 10px;
+    padding: 10px 13px;
+    margin: 9px 0 11px;
+    background: #FFF9EE;
+    break-inside: avoid;
+  }
+  .box-teal { background: #EBF7F5; border-color: #0B6E69; }
+  .box-plum { background: #F5F1FC; border-color: #432C7A; }
+  .box-coral { background: #FFF0EC; border-color: #C84B31; }
+  .box-title {
+    font-weight: 800;
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #2D1E4F;
+    margin-bottom: 4px;
+  }
+  .box-teal .box-title { color: #0B6E69; }
+  .box-coral .box-title { color: #C84B31; }
+
+  /* Code Blocks */
+  pre {
+    background: #1E1930;
+    color: #F6F0FF;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 8.1pt;
+    line-height: 1.42;
+    overflow-x: auto;
+    margin: 6px 0 10px;
+    break-inside: avoid;
+    white-space: pre-wrap;
+  }
+  code {
+    font-family: Consolas, 'Courier New', monospace;
+    background: #F2ECF9;
+    color: #3B2172;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-size: 8.6pt;
+  }
+  pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px;
+    font-size: 8.7pt;
+  }
+  th, td {
+    border: 1px solid #D5CBE4;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #2D1E4F;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 8.4pt;
+  }
+  tr:nth-child(even) td { background: #FAF7FE; }
+  tr { break-inside: avoid; }
+
+  /* Two-column helper */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 8px 0;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dashed #CBBFE0;
+    padding: 5px 2px;
+    font-size: 9.6pt;
+  }
+  .toc-item strong { color: #2D1E4F; }
+
+  /* Concept Card */
+  .concept {
+    border: 1.5px solid #D5CBE4;
+    border-left: 5px solid #E84D2F;
+    border-radius: 8px;
+    padding: 9px 12px;
+    margin: 9px 0;
+    background: #FFFDFB;
+    break-inside: avoid;
+  }
+  .concept.teal { border-left-color: #0B6E69; }
+  .concept.plum { border-left-color: #432C7A; }
+  .concept.gold { border-left-color: #D97706; }
+  .concept h4 {
+    margin: 0 0 4px;
+    font-family: Georgia, serif;
+    font-size: 10.8pt;
+    color: #2D1E4F;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 7.5pt;
+    font-weight: 800;
+    background: #FFE8D6;
+    color: #9A3412;
+    padding: 1px 6px;
+    border-radius: 999px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .qa {
+    margin: 7px 0;
+    padding: 8px 11px;
+    border-radius: 8px;
+    background: #FAF7FE;
+    border-left: 4px solid #432C7A;
+    break-inside: avoid;
+  }
+  .qa strong.q { color: #2D1E4F; display: block; margin-bottom: 2px; }
+  .qa span.a { color: #1A1230; }
+
+  .diagram-wrap {
+    text-align: center;
+    margin: 10px 0 12px;
+    padding: 10px;
+    background: #FDF9F0;
+    border: 1.5px solid #2D1E4F;
+    border-radius: 10px;
+    break-inside: avoid;
+  }
+  .small-note { font-size: 8.2pt; color: #5C4E73; font-style: italic; }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div class="cover">
+  <div>
+    <div class="cover-badge">Undergraduate OOP With Java • Complete Study Guide</div>
+    <h1>TimeBank Seva</h1>
+    <div class="tagline">&ldquo;Let&rsquo;s make time for each other.&rdquo;</div>
+    <p class="subtitle">
+      A simple, plain-English <strong>Beginner-to-Viva PDF Handbook</strong> covering every technology,
+      Java OOP concept, JDBC database operation, Swing desktop GUI component, full form,
+      and likely teacher question—written so anyone can understand and explain the entire project with confidence.
+    </p>
+    <div class="cover-cards">
+      <div class="cover-card">
+        <strong>Core Java &amp; OOP</strong>
+        <span>Classes, Inheritance, Abstraction, Polymorphism, Interfaces, Overloading, Overriding, <code>static</code> &amp; <code>final</code></span>
+      </div>
+      <div class="cover-card">
+        <strong>Dual User Interface</strong>
+        <span>Java Swing Desktop GUI (<code>SwingWorker</code>, <code>JTable</code>) + Senior-Friendly Web App (HTML/CSS/JS)</span>
+      </div>
+      <div class="cover-card">
+        <strong>Database &amp; JDBC</strong>
+        <span>MySQL 8 (<code>timebank_db</code>, 7 Tables), Pure JDBC Transactions &amp; Spring <code>JdbcTemplate</code></span>
+      </div>
+      <div class="cover-card">
+        <strong>Viva Preparation</strong>
+        <span>Complete Full-Forms Glossary, Code Walkthrough, 25 Teacher Q&amp;As &amp; Live Demo Checklist</span>
+      </div>
+    </div>
+  </div>
+  <div class="cover-footer">
+    <span>Project Workspace: <code>d:\Time_Seva</code></span>
+    <span>Java 21/27 • Spring Boot 3.4 • Swing • MySQL 8</span>
+  </div>
+</div>
+
+<!-- ==================== TABLE OF CONTENTS ==================== -->
+<h2 class="chapter"><span class="chapter-num">INDEX</span>Table of Contents</h2>
+<div class="box box-plum">
+  <div class="toc-item"><strong>Chapter 1</strong><span>What Is TimeBank Seva? (Explained Simply)</span></div>
+  <div class="toc-item"><strong>Chapter 2</strong><span>Complete Full-Forms &amp; Terminologies Glossary</span></div>
+  <div class="toc-item"><strong>Chapter 3</strong><span>How the Whole Project Fits Together (Architecture)</span></div>
+  <div class="toc-item"><strong>Chapter 4</strong><span>Core Java &amp; OOP Concepts (With Real Code &amp; Analogies)</span></div>
+  <div class="toc-item"><strong>Chapter 5</strong><span>Advanced Java: Generics, Threads, Exceptions &amp; File I/O</span></div>
+  <div class="toc-item"><strong>Chapter 6</strong><span>MySQL 8 Database, 7 Tables &amp; Pure JDBC vs JdbcTemplate</span></div>
+  <div class="toc-item"><strong>Chapter 7</strong><span>Java Swing Desktop GUI (<code>TimeBankSwingApp.java</code>)</span></div>
+  <div class="toc-item"><strong>Chapter 8</strong><span>Spring Boot Web Backend, REST API &amp; Security</span></div>
+  <div class="toc-item"><strong>Chapter 9</strong><span>Simple Project Folder Map (<code>d:\Time_Seva</code>)</span></div>
+  <div class="toc-item"><strong>Chapter 10</strong><span>25 Most Likely Teacher Viva Questions &amp; Ready Answers</span></div>
+  <div class="toc-item"><strong>Chapter 11</strong><span>Step-by-Step Live Demo Script &amp; Accounts</span></div>
+</div>
+
+<div class="box">
+  <div class="box-title">How to Use This Guide (Even With Zero Coding Background)</div>
+  <p>Read <strong>Chapter 1 to Chapter 3</strong> first to understand the <em>story</em> of the project. Then skim the yellow/purple analogies in <strong>Chapter 4 &amp; 5</strong> to master the Java terms. Finally, practice the <strong>25 Q&amp;As in Chapter 10</strong> out loud once or twice—you will be able to answer any question your Java teacher asks smoothly and accurately.</p>
+</div>
+
+<!-- ==================== CHAPTER 1 ==================== -->
+<h2 class="chapter"><span class="chapter-num">CH 01</span>What Is TimeBank Seva? (Explained Simply)</h2>
+
+<p>Imagine a friendly neighbourhood where <strong>no money is used to pay for help</strong>. Instead, people trade <strong>time</strong>. That is called a <strong>Time Bank</strong>.</p>
+
+<div class="grid-2">
+  <div class="box box-coral">
+    <div class="box-title">The Problem We Solve</div>
+    <ul>
+      <li><strong>Senior citizens</strong> often struggle with smartphones, UPI payments, online forms, and small errands—and may feel lonely.</li>
+      <li><strong>College students</strong> want mentorship, regional languages, cooking skills, and verified community service certificates.</li>
+      <li>Paid services exclude people on tight budgets or pensions.</li>
+    </ul>
+  </div>
+  <div class="box box-teal">
+    <div class="box-title">Our Solution: 1 Hour = 1 Time Credit</div>
+    <ul>
+      <li>If a student spends <strong>1 hour</strong> teaching a senior citizen how to use WhatsApp/UPI, the student earns <strong>1 Time Credit</strong>.</li>
+      <li>Later, the student can spend that <strong>1 Time Credit</strong> to learn traditional cooking or Marathi from a senior for <strong>1 hour</strong>.</li>
+      <li>Every new member starts with <strong>2 free welcome credits</strong>.</li>
+    </ul>
+  </div>
+</div>
+
+<h3>The 3 Types of Users (Roles)</h3>
+<table>
+  <tr><th>Role</th><th>Who They Are</th><th>What They Can Do</th></tr>
+  <tr><td><strong>SENIOR</strong></td><td>Senior citizens / elders</td><td>Post help requests, share wisdom/languages/cooking skills, confirm completion, earn/spend credits, rate volunteers.</td></tr>
+  <tr><td><strong>STUDENT</strong></td><td>Undergraduate volunteers</td><td>Browse &amp; accept requests (ranked by match score), learn from seniors, earn hours certificates, spend credits.</td></tr>
+  <tr><td><strong>COORDINATOR</strong></td><td>Community administrator</td><td>Everything above <strong>plus</strong> verify/unverify volunteers, resolve disputes (refund or pay), grant Community Pool credits, view admin stats.</td></tr>
+</table>
+
+<h3>The 4 Categories of Help &amp; Important Rules</h3>
+<table>
+  <tr><th>Category</th><th>Examples</th><th>Max Duration</th><th>Verified Volunteer Needed?</th></tr>
+  <tr><td><code>DIGITAL_HELP</code></td><td>Smartphones, WhatsApp, safe UPI, cloud backups</td><td><strong>2.0 hours</strong></td><td>No (open to all)</td></tr>
+  <tr><td><code>TUTORING</code></td><td>Regional languages, cooking, academics, music</td><td><strong>4.0 hours</strong></td><td>No (open to all)</td></tr>
+  <tr><td><code>ERRANDS</code></td><td>Pharmacy pickup, fresh groceries, bank visit</td><td><strong>4.0 hours</strong></td><td><strong>Yes (Coordinator-verified only)</strong></td></tr>
+  <tr><td><code>COMPANIONSHIP</code></td><td>Morning park walk, reading newspaper, chatting</td><td><strong>4.0 hours</strong></td><td><strong>Yes (Coordinator-verified only)</strong></td></tr>
+</table>
+
+<p><strong>Safety Rules Built Into Java Code:</strong></p>
+<ul>
+  <li><strong>Minimum duration:</strong> 0.5 hours (30 minutes).</li>
+  <li><strong>Self-accept blocked:</strong> A user can <em>never</em> accept their own help request.</li>
+  <li><strong>One volunteer only:</strong> Once one volunteer accepts a request, nobody else can accept it.</li>
+  <li><strong>Escrow protection:</strong> Credits are <em>held</em> when a request is posted, <em>released</em> if cancelled, and <em>transferred</em> to the volunteer only after <strong>both</strong> requester and volunteer confirm completion.</li>
+</ul>
+
+<!-- ==================== CHAPTER 2 ==================== -->
+<div class="page-break"></div>
+<h2 class="chapter"><span class="chapter-num">CH 02</span>Complete Full-Forms &amp; Terminologies Glossary</h2>
+<p>Teachers love asking full forms during viva. Keep this quick-reference dictionary handy!</p>
+
+<table>
+  <tr><th style="width:16%">Short Form</th><th style="width:34%">Full Form</th><th>Simple Meaning (In Plain English)</th></tr>
+  <tr><td><strong>ACID</strong></td><td>Atomicity, Consistency, Isolation, Durability</td><td>4 safety guarantees of database transactions—either <em>everything</em> succeeds together or <em>nothing</em> changes.</td></tr>
+  <tr><td><strong>API</strong></td><td>Application Programming Interface</td><td>A waiter between frontend and backend: carries requests and brings back data.</td></tr>
+  <tr><td><strong>BCrypt</strong></td><td>Blowfish Crypt (password hashing)</td><td>Scrambles passwords into unreadable hashes before saving them in MySQL so nobody can steal real passwords.</td></tr>
+  <tr><td><strong>CORS</strong></td><td>Cross-Origin Resource Sharing</td><td>A browser security rule. We avoided CORS issues by serving both HTML and API from <code>localhost:8080</code>.</td></tr>
+  <tr><td><strong>CRUD</strong></td><td>Create, Read, Update, Delete</td><td>The 4 basic actions done on any database table (e.g., post request, view request, edit profile, remove skill).</td></tr>
+  <tr><td><strong>CSS</strong></td><td>Cascading Style Sheets</td><td>Controls how the website <em>looks</em>—colors, fonts, borders, animations, and layout.</td></tr>
+  <tr><td><strong>CSV</strong></td><td>Comma-Separated Values</td><td>A plain text spreadsheet file opened by Excel. Used in our report exports.</td></tr>
+  <tr><td><strong>DAO</strong></td><td>Data Access Object</td><td>A Java class dedicated to talking to the database (e.g., <code>TimeBankJdbcDao</code>).</td></tr>
+  <tr><td><strong>DB / DBMS</strong></td><td>Database / Database Management System</td><td>Organized digital filing cabinet; MySQL 8 is our DBMS.</td></tr>
+  <tr><td><strong>DTO</strong></td><td>Data Transfer Object</td><td>A safe package of data sent to the frontend (e.g., hiding <code>passwordHash</code> before sending user info).</td></tr>
+  <tr><td><strong>EDT</strong></td><td>Event Dispatch Thread</td><td>The single special thread in Java Swing that draws buttons and handles clicks. Heavy work must NOT run on it.</td></tr>
+  <tr><td><strong>ER</strong></td><td>Entity-Relationship (Diagram)</td><td>A picture showing database tables (entities) and how they connect with arrows (relationships).</td></tr>
+  <tr><td><strong>FK</strong></td><td>Foreign Key</td><td>A column that points to another table&rsquo;s Primary Key (e.g., <code>wallets.user_id</code> points to <code>users.id</code>).</td></tr>
+  <tr><td><strong>GUI</strong></td><td>Graphical User Interface</td><td>Visual windows, buttons, tables, and icons instead of black-and-white text commands.</td></tr>
+  <tr><td><strong>HTML</strong></td><td>HyperText Markup Language</td><td>Builds the <em>structure</em> of a web page (headings, forms, buttons, images).</td></tr>
+  <tr><td><strong>HTTP</strong></td><td>HyperText Transfer Protocol</td><td>The language browsers and servers use to talk (using methods like <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>).</td></tr>
+  <tr><td><strong>IDE</strong></td><td>Integrated Development Environment</td><td>Software where programmers write and run code (e.g., VS Code, IntelliJ, Eclipse).</td></tr>
+  <tr><td><strong>I/O</strong></td><td>Input / Output</td><td>Reading from or writing to files, keyboards, screens, or networks (e.g., saving CSV &amp; log files).</td></tr>
+  <tr><td><strong>JAR</strong></td><td>Java ARchive</td><td>A single zipped bundle containing all compiled Java <code>.class</code> files and libraries (<code>timebank-seva-1.0.0.jar</code>).</td></tr>
+  <tr><td><strong>JDBC</strong></td><td>Java Database Connectivity</td><td>Java&rsquo;s standard built-in API to connect to and run SQL queries on databases like MySQL.</td></tr>
+  <tr><td><strong>JDK</strong></td><td>Java Development Kit</td><td>Tools needed to <em>write and compile</em> Java code (includes <code>javac</code> compiler + JRE).</td></tr>
+  <tr><td><strong>JRE</strong></td><td>Java Runtime Environment</td><td>Everything needed to <em>run</em> compiled Java programs (includes JVM + standard libraries).</td></tr>
+  <tr><td><strong>JS</strong></td><td>JavaScript</td><td>Adds interactivity to web pages (button clicks, filters, fetching data from Java API).</td></tr>
+  <tr><td><strong>JSON</strong></td><td>JavaScript Object Notation</td><td>Lightweight text format for sending data between Java backend and browser, e.g., <code>{"name":"Aarav"}</code>.</td></tr>
+  <tr><td><strong>JVM</strong></td><td>Java Virtual Machine</td><td>The engine that runs Java bytecode (<code>.class</code> files) on Windows, Mac, or Linux—&ldquo;Write Once, Run Anywhere.&rdquo;</td></tr>
+  <tr><td><strong>MVC</strong></td><td>Model-View-Controller</td><td>Architecture splitting code into Data (Model), Screen (View), and Traffic Cop (Controller).</td></tr>
+  <tr><td><strong>OOP</strong></td><td>Object-Oriented Programming</td><td>Writing code using real-world &ldquo;objects&rdquo; (Member, Wallet, HelpRequest) with data + behavior.</td></tr>
+  <tr><td><strong>ORM</strong></td><td>Object-Relational Mapping</td><td>Tools like Hibernate/JPA that auto-generate SQL. <strong>We did NOT use ORM</strong>—we wrote pure SQL/JDBC!</td></tr>
+  <tr><td><strong>PK</strong></td><td>Primary Key</td><td>A unique ID number for every row in a table (e.g., <code>users.id</code>).</td></tr>
+  <tr><td><strong>RDBMS</strong></td><td>Relational Database Management System</td><td>Database storing data in linked tables with rows and columns (like MySQL 8).</td></tr>
+  <tr><td><strong>REST</strong></td><td>REpresentational State Transfer</td><td>Clean style for web APIs using URLs like <code>/api/requests</code> and HTTP verbs (<code>GET</code>, <code>POST</code>).</td></tr>
+  <tr><td><strong>SPA</strong></td><td>Single Page Application</td><td>A website that switches tabs/views smoothly without reloading the whole browser page.</td></tr>
+  <tr><td><strong>SQL</strong></td><td>Structured Query Language</td><td>Language used to create tables, insert, update, delete, and search data in MySQL.</td></tr>
+  <tr><td><strong>UI / UX</strong></td><td>User Interface / User Experience</td><td>UI is what the screen looks like; UX is how easy and pleasant it feels (e.g., A/A+/A++ for seniors).</td></tr>
+  <tr><td><strong>UML</strong></td><td>Unified Modeling Language</td><td>Standard diagrams (like Class Diagrams) used to plan software visually.</td></tr>
+  <tr><td><strong>URL</strong></td><td>Uniform Resource Locator</td><td>Web address like <code>http://localhost:8080/api/auth/login</code>.</td></tr>
+  <tr><td><strong>XSS</strong></td><td>Cross-Site Scripting</td><td>An attack where hackers inject malicious JS. We prevent it using <code>esc()</code> HTML escaping in <code>app.js</code>.</td></tr>
+</table>
+
+<!-- ==================== CHAPTER 3 ==================== -->
+<div class="page-break"></div>
+<h2 class="chapter"><span class="chapter-num">CH 03</span>How the Whole Project Fits Together (Architecture)</h2>
+
+<p>Think of <strong>TimeBank Seva</strong> like a well-organized restaurant with <strong>two dining counters</strong> (Web Browser &amp; Java Swing Desktop App) sharing <strong>one kitchen</strong> (Java Business Logic) and <strong>one storeroom</strong> (MySQL 8 Database):</p>
+
+<div class="diagram-wrap">
+  <svg viewBox="0 0 700 265" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <!-- Layer 1 -->
+    <rect x="20" y="14" width="315" height="58" rx="10" fill="#FFF1C2" stroke="#1A1230" stroke-width="2"/>
+    <text x="177" y="38" text-anchor="middle" font-family="Segoe UI" font-size="13" font-weight="bold" fill="#1A1230">Web App (HTML5 + CSS3 + Vanilla JS)</text>
+    <text x="177" y="56" text-anchor="middle" font-family="Segoe UI" font-size="10.5" fill="#4C3F63">Runs at http://localhost:8080 (senior-friendly UI)</text>
+
+    <rect x="365" y="14" width="315" height="58" rx="10" fill="#FCE4EE" stroke="#1A1230" stroke-width="2"/>
+    <text x="522" y="38" text-anchor="middle" font-family="Segoe UI" font-size="13" font-weight="bold" fill="#1A1230">Java Swing Desktop GUI</text>
+    <text x="522" y="56" text-anchor="middle" font-family="Segoe UI" font-size="10.5" fill="#4C3F63">TimeBankSwingApp.java (SwingWorker + JTable)</text>
+
+    <!-- Arrows down -->
+    <line x1="177" y1="72" x2="177" y2="96" stroke="#1A1230" stroke-width="2"/>
+    <polygon points="172,93 182,93 177,101" fill="#1A1230"/>
+    <line x1="522" y1="72" x2="522" y2="96" stroke="#1A1230" stroke-width="2"/>
+    <polygon points="517,93 527,93 522,101" fill="#1A1230"/>
+
+    <!-- Layer 2 -->
+    <rect x="20" y="102" width="315" height="50" rx="10" fill="#E0ECFF" stroke="#1A1230" stroke-width="2"/>
+    <text x="177" y="124" text-anchor="middle" font-family="Segoe UI" font-size="12.5" font-weight="bold" fill="#1A1230">Spring Boot REST Controllers (/api/**)</text>
+    <text x="177" y="141" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#4C3F63">AuthInterceptor (Session + Role Security)</text>
+
+    <rect x="365" y="102" width="315" height="50" rx="10" fill="#E0ECFF" stroke="#1A1230" stroke-width="2"/>
+    <text x="522" y="124" text-anchor="middle" font-family="Segoe UI" font-size="12.5" font-weight="bold" fill="#1A1230">Pure JDBC DAO (TimeBankJdbcDao)</text>
+    <text x="522" y="141" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#4C3F63">DriverManager + PreparedStatement + Manual Tx</text>
+
+    <!-- Arrows down -->
+    <line x1="177" y1="152" x2="177" y2="172" stroke="#1A1230" stroke-width="2"/>
+    <polygon points="172,169 182,169 177,177" fill="#1A1230"/>
+    <line x1="522" y1="152" x2="522" y2="205" stroke="#1A1230" stroke-width="2"/>
+    <polygon points="517,202 527,202 522,210" fill="#1A1230"/>
+
+    <!-- Layer 3 Web Service -->
+    <rect x="20" y="177" width="315" height="32" rx="8" fill="#D9F2EE" stroke="#1A1230" stroke-width="2"/>
+    <text x="177" y="197" text-anchor="middle" font-family="Segoe UI" font-size="11.5" font-weight="bold" fill="#1A1230">Services (OOP + @Transactional) &amp; JdbcTemplate</text>
+
+    <line x1="177" y1="209" x2="260" y2="220" stroke="#1A1230" stroke-width="2"/>
+
+    <!-- Layer 4 DB -->
+    <rect x="130" y="213" width="440" height="42" rx="10" fill="#2D1E4F" stroke="#1A1230" stroke-width="2"/>
+    <text x="350" y="233" text-anchor="middle" font-family="Segoe UI" font-size="13" font-weight="bold" fill="#FFB703">MySQL 8 Database: timebank_db (7 Relational Tables)</text>
+    <text x="350" y="248" text-anchor="middle" font-family="Segoe UI" font-size="9.5" fill="#FFFFFF">users • skills • member_skills • help_requests • wallets • wallet_transactions • ratings</text>
+  </svg>
+  <div class="small-note">Figure 1: Layered dual-interface architecture sharing one MySQL 8 database. Also uses a background thread (BackgroundAuditLogger) to write logs/timebank-audit.log.</div>
+</div>
+
+<h3>Why This Architecture Is Smart</h3>
+<ul>
+  <li><strong>Single Local Server:</strong> Spring Boot serves both the web pages (from <code>src/main/resources/static/</code>) and the Java APIs (<code>/api/**</code>) on <strong>one port (<code>8080</code>)</strong>. No separate React/Node server needed!</li>
+  <li><strong>Real Separation of Concerns (MVC):</strong> Display code, business rules, and SQL queries are kept in separate packages so bugs are easy to fix.</li>
+  <li><strong>Same Data Everywhere:</strong> If you post a request in the <strong>Web App</strong> and click <em>Refresh</em> in the <strong>Java Swing App</strong>, it appears immediately because both read from <code>timebank_db</code>!</li>
+</ul>
+
+<!-- ==================== CHAPTER 4 ==================== -->
+<h2 class="chapter"><span class="chapter-num">CH 04</span>Core Java &amp; OOP Concepts (The Heart of Your Viva)</h2>
+<p>This chapter maps <strong>every single OOP concept</strong> in your teacher&rsquo;s 8-mark rubric to the exact file and code in <code>d:\Time_Seva</code>.</p>
+
+<div class="concept">
+  <h4>1. Classes &amp; Objects <span class="tag">Blueprint vs Real Thing</span></h4>
+  <p><strong>Simple Analogy:</strong> A <em>Class</em> is a blank school admission form. An <em>Object</em> is one filled-out form for a student named Aarav.</p>
+  <p><strong>In Our Project:</strong> <code>SeniorMember</code>, <code>StudentMember</code>, <code>HelpRequest</code>, <code>Wallet</code>, <code>Skill</code>, and <code>Rating</code> are classes. Every time someone logs in or posts a request, Java creates an object using <code>new</code>.</p>
+</div>
+
+<div class="concept teal">
+  <h4>2. Encapsulation <span class="tag">Data Hiding &amp; Protection</span></h4>
+  <p><strong>Simple Analogy:</strong> A medicine capsule hides bitter powder inside a shell. You access it safely instead of touching raw ingredients.</p>
+  <p><strong>In Our Project:</strong> All fields inside <code>CommunityMember</code>, <code>Wallet</code>, and <code>HelpRequest</code> are declared <code>private</code>. Other classes read/modify them only through controlled <code>public</code> getters/setters.</p>
+<pre><code>public abstract class CommunityMember implements Auditable, Verifiable {
+    private Long id;            // private = cannot be tampered with directly
+    private String fullName;
+    public String getFullName() { return fullName; }
+    public void setFullName(String fullName) { this.fullName = fullName; }
+}</code></pre>
+</div>
+
+<div class="concept plum">
+  <h4>3. Constructors <span class="tag">Setup When Object Is Born</span></h4>
+  <p><strong>Simple Analogy:</strong> When a new phone is unboxed, initial settings are configured automatically. That is what a constructor does when you write <code>new</code>.</p>
+  <p><strong>In Our Project:</strong> We use <strong>default</strong>, <strong>parameterized</strong>, and <strong>overloaded constructors</strong> in <code>CommunityMember</code>, <code>SeniorMember</code>, <code>StudentMember</code>, <code>TimeBankException</code>, and <code>TimeBankJdbcDao</code>.</p>
+<pre><code>public TimeBankException(String message) { this(message, 400); }        // 1-arg constructor
+public TimeBankException(String message, int statusCode) { ... }         // 2-arg constructor (overloaded!)</code></pre>
+</div>
+
+<div class="concept gold">
+  <h4>4. Abstraction <span class="tag">Hiding Complex Details</span></h4>
+  <p><strong>Simple Analogy:</strong> When you press a TV remote&rsquo;s Power button, you don&rsquo;t need to know the wiring inside—you just use the simple button.</p>
+  <p><strong>In Our Project:</strong> <code>CommunityMember</code> is an <strong><code>abstract</code> class</strong>. You cannot write <code>new CommunityMember()</code> directly because a member must be a specific role. It declares <code>abstract</code> methods that subclasses <em>must</em> implement:</p>
+<pre><code>public abstract Role getRole();
+public abstract String getRoleBadge();
+public abstract String getPermissionsSummary();</code></pre>
+</div>
+
+<div class="page-break"></div>
+
+<div class="concept">
+  <h4>5. Inheritance <span class="tag">&ldquo;IS-A&rdquo; Relationship</span></h4>
+  <p><strong>Simple Analogy:</strong> A child inherits traits like surname and eye color from parents, and adds their own unique skills.</p>
+  <p><strong>In Our Project:</strong> <code>SeniorMember</code>, <code>StudentMember</code>, and <code>CoordinatorMember</code> all <code>extends CommunityMember</code>. They automatically reuse <code>id</code>, <code>fullName</code>, <code>email</code>, <code>area</code>, <code>bio</code>, <code>verified</code>, and <code>skills</code> without copy-pasting code!</p>
+</div>
+
+<div class="concept teal">
+  <h4>6. Polymorphism &amp; Method Overriding <span class="tag">Same Name, Different Behavior</span></h4>
+  <p><strong>Simple Analogy:</strong> The word &ldquo;Speak&rdquo; means &ldquo;bark&rdquo; for a dog and &ldquo;meow&rdquo; for a cat.</p>
+  <p><strong>In Our Project (Runtime Polymorphism):</strong> <code>MemberFactory.create(role)</code> returns a <code>CommunityMember</code> reference holding either a <code>SeniorMember</code>, <code>StudentMember</code>, or <code>CoordinatorMember</code>. When we call <code>member.canVerifyMembers()</code>:</p>
+<pre><code>// Inside CommunityMember (parent):
+public boolean canVerifyMembers() { return false; }
+
+// Inside CoordinatorMember (child — OVERRIDES parent method!):
+@Override
+public boolean canVerifyMembers() { return true; }</code></pre>
+  <p>Same method call—different result depending on the actual object at runtime!</p>
+</div>
+
+<div class="concept plum">
+  <h4>7. Method Overloading <span class="tag">Compile-Time Polymorphism</span></h4>
+  <p><strong>Simple Analogy:</strong> Calling a friend using either their <em>name</em> or their <em>phone number</em>—same action (&ldquo;call&rdquo;), different inputs.</p>
+  <p><strong>In Our Project:</strong> <code>WalletService</code> has two <code>creditAccount(...)</code> methods with different parameter lists:</p>
+<pre><code>// Simple version (for quick pool grant):
+public void creditAccount(Long userId, BigDecimal amount, String description)
+
+// Detailed version (with requestId &amp; custom txType):
+public void creditAccount(Long userId, Long requestId, String txType, BigDecimal amount, String description)</code></pre>
+  <p><code>HelpRequestService</code> also overloads <code>searchRequests(...)</code> (2 arguments vs 6 arguments).</p>
+</div>
+
+<div class="concept gold">
+  <h4>8. Interfaces (with Java 8+ <code>default</code> &amp; <code>static</code> methods) <span class="tag">Capability Contract</span></h4>
+  <p><strong>Simple Analogy:</strong> A driver&rsquo;s license is a contract: anyone who holds it promises they can drive, whether they are a student or a doctor.</p>
+  <p><strong>In Our Project:</strong></p>
+  <ul>
+    <li><code>Auditable.java</code> — entities with creation timestamps (has <code>default getFormattedCreatedAt()</code> and <code>static formatNow()</code>).</li>
+    <li><code>Verifiable.java</code> — members who can be verified by a Coordinator (<code>default getVerificationBadge()</code>).</li>
+    <li><code>Valuable.java</code> — items representing Time Credits (<code>HelpRequest</code> and <code>WalletTransaction</code>).</li>
+    <li><code>MatchScoringStrategy.java</code> — contract implemented by <code>DefaultMatchScoringStrategy</code> (Strategy Pattern!).</li>
+  </ul>
+</div>
+
+<div class="concept">
+  <h4>9. <code>static</code>, <code>final</code> &amp; Access Control</h4>
+  <ul>
+    <li><strong><code>private</code></strong> — accessible only inside the same class (protects data like <code>passwordHash</code>).</li>
+    <li><strong><code>protected</code></strong> — accessible inside same package and child classes (used on <code>CommunityMember</code> constructors).</li>
+    <li><strong><code>public</code></strong> — accessible from anywhere (API methods &amp; getters).</li>
+    <li><strong><code>static</code></strong> — belongs to the <em>class itself</em>, shared by all objects. Example: <code>CommunityMember.memberObjectsCreated</code> counts how many member objects were created during the session!</li>
+    <li><strong><code>final</code></strong> — cannot be changed/extended/overridden:
+      <ul>
+        <li><code>public final class AppConstants</code> — cannot be subclassed; holds <code>public static final</code> constants like <code>WELCOME_CREDITS = 2.00</code>.</li>
+        <li><code>public final String getMemberCardSummary()</code> — child classes cannot alter the official card summary format.</li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+<div class="concept teal">
+  <h4>10. Design Patterns Used (Bonus Teacher Impression Points!)</h4>
+  <ul>
+    <li><strong>Factory Pattern</strong> (<code>MemberFactory.java</code>) — creates the right <code>CommunityMember</code> subclass from a role string.</li>
+    <li><strong>Strategy Pattern</strong> (<code>MatchScoringStrategy</code>) — makes the matching algorithm (area +35, skill +35, date +10) pluggable.</li>
+    <li><strong>Singleton Pattern</strong> (<code>BackgroundAuditLogger.getInstance()</code>) — ensures only one background log writer exists.</li>
+    <li><strong>DAO / Repository Pattern</strong> (<code>TimeBankJdbcDao</code>, <code>*Repository</code>) — isolates all SQL from UI and services.</li>
+  </ul>
+</div>
+
+<!-- ==================== CHAPTER 5 ==================== -->
+<div class="page-break"></div>
+<h2 class="chapter"><span class="chapter-num">CH 05</span>Advanced Java Features &amp; Exception Handling</h2>
+
+<div class="grid-2">
+  <div class="box box-plum">
+    <div class="box-title">1. Generics (<code>&lt;T&gt;</code>)</div>
+    <p>Lets one class or interface safely work with <strong>any data type</strong> without type errors.</p>
+    <ul>
+      <li><code>CrudRepository&lt;T, ID&gt;</code> — reused by <code>UserRepository</code> (<code>&lt;CommunityMember, Long&gt;</code>) and <code>HelpRequestRepository</code> (<code>&lt;HelpRequest, Long&gt;</code>).</li>
+      <li><code>Result&lt;T&gt;</code> — generic immutable wrapper with <code>Result.ok(data, msg)</code> and <code>Result.fail(msg)</code>.</li>
+    </ul>
+  </div>
+  <div class="box box-teal">
+    <div class="box-title">2. Collections, Streams &amp; Lambdas</div>
+    <p>Dynamic containers (<code>List</code>, <code>Map</code>, <code>Optional</code>) plus concise Java 8+ functional code:</p>
+    <ul>
+      <li><code>Collections.unmodifiableList(skills)</code> prevents accidental external list changes.</li>
+      <li><code>Optional&lt;CommunityMember&gt;</code> safely avoids <code>NullPointerException</code>.</li>
+      <li><code>results.sort(Comparator.comparingInt(HelpRequest::getMatchScore).reversed())</code> ranks best matches first!</li>
+    </ul>
+  </div>
+</div>
+
+<h3>3. Exception Handling (Built-in &amp; User-Defined)</h3>
+<p>Instead of crashing with ugly red text when something goes wrong (like insufficient credits or wrong password), we catch errors cleanly and show friendly messages.</p>
+<ul>
+  <li><strong>Our Custom Exception Hierarchy:</strong>
+    <ul>
+      <li><code>TimeBankException extends RuntimeException</code> (base class with HTTP <code>statusCode</code>)</li>
+      <li><code>BusinessRuleException extends TimeBankException</code> (HTTP 400 — e.g., duration &gt; 2 hrs for Digital Help, accepting own request, unverified volunteer accepting Errands)</li>
+      <li><code>UnauthorizedException extends TimeBankException</code> (HTTP 401/403 — wrong password or non-coordinator accessing admin endpoints)</li>
+    </ul>
+  </li>
+  <li><strong>Built-in Exceptions Handled:</strong> <code>SQLException</code>, <code>DataAccessException</code>, <code>IOException</code>, <code>IllegalArgumentException</code>.</li>
+  <li><strong>Central Handler:</strong> <code>GlobalExceptionHandler</code> (<code>@RestControllerAdvice</code>) catches exceptions and returns clean JSON errors to the browser. In Swing, <code>showAsyncError()</code> shows a clear <code>JOptionPane</code> popup!</li>
+</ul>
+
+<h3>4. Multithreading &amp; Concurrency</h3>
+<p>Running heavy tasks on the main UI thread makes an app &ldquo;freeze.&rdquo; We prevent that in two real ways:</p>
+<ul>
+  <li><strong><code>SwingWorker</code> in <code>TimeBankSwingApp.java</code>:</strong> Runs every MySQL query inside <code>doInBackground()</code> (worker thread) and updates the <code>JTable</code> safely inside <code>done()</code> (EDT).</li>
+  <li><strong><code>ExecutorService</code> in <code>BackgroundAuditLogger.java</code>:</strong> Creates a background daemon thread (<code>timebank-audit-writer</code>) that writes timestamped login/register/request events to <code>logs/timebank-audit.log</code> without slowing down users.</li>
+</ul>
+
+<h3>5. File I/O (<code>java.nio.file</code>) &amp; <code>java.time</code></h3>
+<ul>
+  <li><strong>File Writing:</strong> <code>Files.writeString(...)</code> writes CSV exports (with <code>JFileChooser</code> in Swing) and appends audit logs safely using <code>try-catch</code>.</li>
+  <li><strong>Modern Date/Time:</strong> Uses <code>LocalDate</code> (scheduled dates), <code>Instant</code> (UTC timestamps), and <code>DateTimeFormatter</code> (readable display)—never the outdated <code>java.util.Date</code> logic.</li>
+</ul>
+
+<h3>6. Enums With Logic (<code>RequestCategory.java</code>)</h3>
+<pre><code>public enum RequestCategory {
+    DIGITAL_HELP("Digital Help", 2.0, false),
+    TUTORING("Tutoring &amp; Life Skills", 4.0, false),
+    ERRANDS("Errands &amp; Essentials", 4.0, true),
+    COMPANIONSHIP("Companionship &amp; Walks", 4.0, true);
+    // Stores display name, max hours, AND whether verified volunteer is required!
+}</code></pre>
+
+<!-- ==================== CHAPTER 6 ==================== -->
+<div class="page-break"></div>
+<h2 class="chapter"><span class="chapter-num">CH 06</span>MySQL 8 Database, 7 Tables &amp; JDBC</h2>
+
+<p>A <strong>database</strong> permanently stores data even after you close the computer. Our database is named <strong><code>timebank_db</code></strong> and has <strong>7 connected tables</strong>:</p>
+
+<table>
+  <tr><th>#</th><th>Table Name</th><th>What It Stores</th><th>Important Relationship / Constraint</th></tr>
+  <tr><td>1</td><td><code>users</code></td><td>Name, email, BCrypt password hash, role, area, bio, verified</td><td><code>UNIQUE(email)</code>, <code>CHECK(role IN ('SENIOR','STUDENT','COORDINATOR'))</code></td></tr>
+  <tr><td>2</td><td><code>skills</code></td><td>Catalog of skills (e.g., UPI Basics, Cooking)</td><td><code>UNIQUE(name)</code></td></tr>
+  <tr><td>3</td><td><code>member_skills</code></td><td>Links which member has which skill &amp; proficiency</td><td><code>FK(user_id)</code> &rarr; <code>users</code>, <code>FK(skill_id)</code> &rarr; <code>skills</code></td></tr>
+  <tr><td>4</td><td><code>help_requests</code></td><td>Title, category, area, date, duration, status, confirmations</td><td><code>CHECK(duration_hours BETWEEN 0.50 AND 4.00)</code>, FKs to requester &amp; volunteer</td></tr>
+  <tr><td>5</td><td><code>wallets</code></td><td>Available credits &amp; Held (escrow) credits per user</td><td>1-to-1 with <code>users</code>, <code>CHECK(credits &gt;= 0)</code></td></tr>
+  <tr><td>6</td><td><code>wallet_transactions</code></td><td>Full audit ledger (<code>WELCOME_BONUS</code>, <code>HOLD</code>, <code>RELEASE</code>, <code>EARN</code>, <code>SPEND</code>, <code>POOL_GRANT</code>)</td><td><code>FK(user_id)</code>, optional <code>FK(request_id)</code></td></tr>
+  <tr><td>7</td><td><code>ratings</code></td><td>1–5 star score &amp; comment on completed exchanges</td><td><code>CHECK(score BETWEEN 1 AND 5)</code>, <code>UNIQUE(request_id, rater_id)</code></td></tr>
+</table>
+
+<h3>Why We Used Pure JDBC <em>AND</em> <code>JdbcTemplate</code> (No Hibernate/JPA)</h3>
+<div class="grid-2">
+  <div class="box box-coral">
+    <div class="box-title">Pure JDBC (<code>TimeBankJdbcDao.java</code>)</div>
+    <p>Used by the <strong>Java Swing Desktop GUI</strong>. Explicitly demonstrates raw JDK JDBC steps:</p>
+    <ol>
+      <li>Load driver: <code>Class.forName("com.mysql.cj.jdbc.Driver")</code></li>
+      <li>Open link: <code>DriverManager.getConnection(...)</code></li>
+      <li>Prepare safe SQL: <code>PreparedStatement</code> with <code>?</code></li>
+      <li>Read rows: <code>ResultSet</code></li>
+      <li>Manual transaction: <code>setAutoCommit(false)</code>, <code>commit()</code>, <code>rollback()</code></li>
+    </ol>
+  </div>
+  <div class="box box-teal">
+    <div class="box-title">Spring <code>JdbcTemplate</code> (<code>*Repository.java</code>)</div>
+    <p>Used by the <strong>Web App</strong>. Still writes real SQL manually (no Hibernate/JPA!), but removes repetitive open/close boilerplate and pairs cleanly with <code>@Transactional</code>.</p>
+    <p><strong>Why <code>?</code> placeholders matter:</strong> They prevent <strong>SQL Injection</strong> attacks because user input is treated as data, never executable SQL.</p>
+  </div>
+</div>
+
+<h3>What Is a Transaction? (Simple Escrow Example)</h3>
+<p>Suppose Aarav posts a 1-hour request. Two things <strong>must</strong> happen together: (1) create the request row, and (2) move 1.00 credit from <code>available_credits</code> to <code>held_credits</code>. If step 2 fails (e.g., low balance), <code>rollback()</code> cancels step 1 automatically! That preserves <strong>ACID</strong> consistency so credits never vanish or duplicate.</p>
+
+<pre><code>c.setAutoCommit(false);              // Start transaction
+try {
+    // 1. Check balance with SELECT ... FOR UPDATE (row lock)
+    // 2. INSERT help_request
+    // 3. UPDATE wallets (move credits to held)
+    // 4. INSERT wallet_transactions ('HOLD')
+    c.commit();                      // Save ALL changes together!
+} catch (Exception ex) {
+    c.rollback();                    // Undo EVERYTHING if anything fails!
+    throw ex;
+}</code></pre>
+
+<p class="small-note">Also note: <strong>DatabaseInitializer.java</strong> checks MySQL on startup, safely creates tables if missing (never deletes existing data), and seeds 5 demo accounts only when the <code>users</code> table is empty. Use <code>database/reset-demo-data.sql</code> only when you intentionally want a fresh reset.</p>
+
+<!-- ==================== CHAPTER 7 ==================== -->
+<div class="page-break"></div>
+<h2 class="chapter"><span class="chapter-num">CH 07</span>Java Swing Desktop GUI (<code>TimeBankSwingApp.java</code>)</h2>
+
+<p>Your teacher&rsquo;s rubric awards <strong>6 marks</strong> specifically for a <strong>JavaFX / Swing GUI</strong>. We built a complete, colourful, senior-friendly desktop app using <strong>Java Swing</strong> (built directly into the JDK—no extra library installation needed!).</p>
+
+<h3>Swing Layouts &amp; Controls Used</h3>
+<table>
+  <tr><th>Swing Component</th><th>Where It Is Used</th><th>What It Does</th></tr>
+  <tr><td><code>JFrame</code></td><td>Main window</td><td>Top-level desktop window (<code>1160 × 740</code>, resizable).</td></tr>
+  <tr><td><code>CardLayout</code></td><td>Root container</td><td>Switches cleanly between <strong>Login Screen</strong> and <strong>Workspace Screen</strong>.</td></tr>
+  <tr><td><code>JTabbedPane</code></td><td>Workspace</td><td>6 tabs: <em>Dashboard</em>, <em>Browse &amp; Match</em>, <em>My Exchanges</em>, <em>Time Wallet</em>, <em>Coordinator</em>, <em>Reports &amp; CSV</em>.</td></tr>
+  <tr><td><code>BorderLayout</code>, <code>GridLayout</code>, <code>GridBagLayout</code>, <code>FlowLayout</code></td><td>Panels &amp; forms</td><td>Clean responsive alignment of headers, KPI cards, forms, and action buttons.</td></tr>
+  <tr><td><code>JTable</code> + <code>DefaultTableModel</code></td><td>Browse, Exchanges, Wallet, Coordinator, Reports</td><td>Displays live MySQL rows with selection support and bold styled headers.</td></tr>
+  <tr><td><code>JComboBox</code>, <code>JTextField</code>, <code>JPasswordField</code>, <code>JTextArea</code></td><td>Filters, Login, Post Request, Ratings</td><td>Input forms with validation checks before hitting the database.</td></tr>
+  <tr><td><code>JFileChooser</code></td><td>Reports tab</td><td>Lets the user pick where to save the exported CSV file.</td></tr>
+  <tr><td><code>JOptionPane</code></td><td>Feedback dialogs</td><td>Shows clear success, validation error, and MySQL error popups.</td></tr>
+  <tr><td><code>SwingWorker</code></td><td>Every DB action</td><td>Runs JDBC queries off the EDT so the GUI never lags or freezes.</td></tr>
+</table>
+
+<div class="box box-teal">
+  <div class="box-title">Smart Security &amp; Live Demo Touch in Swing</div>
+  <ul>
+    <li>If <code>DB_PASSWORD</code> is not set in the environment, Swing pops up a secure password box at startup (no password hardcoded in source code!).</li>
+    <li>The <strong>Coordinator tab is disabled automatically</strong> unless you sign in as a Coordinator (<code>currentUser.canVerifyMembers()</code>).</li>
+    <li>The Dashboard displays the live <strong><code>CommunityMember.getMemberObjectsCreated()</code> static OOP counter</strong>—teachers love seeing OOP metrics live!</li>
+    <li>An <strong>&ldquo;Open Web App&rdquo;</strong> button launches <code>http://localhost:8080</code> right in your default browser.</li>
+  </ul>
+</div>
+
+<!-- ==================== CHAPTER 8 ==================== -->
+<h2 class="chapter"><span class="chapter-num">CH 08</span>Spring Boot Web App &amp; Security</h2>
+
+<h3>What Happens When a User Clicks &ldquo;Accept &amp; Help&rdquo; on the Website?</h3>
+<ol>
+  <li><strong>Browser (<code>app.js</code>):</strong> Calls <code>fetch('/api/requests/1/accept', { method: 'POST' })</code>.</li>
+  <li><strong>Interceptor (<code>AuthInterceptor.java</code>):</strong> Checks the server-side <code>HttpSession</code> to confirm the user is signed in (and is a <code>COORDINATOR</code> for <code>/api/coordinator/**</code>).</li>
+  <li><strong>Controller (<code>HelpRequestController.java</code>):</strong> Reads the logged-in user ID from the session and calls the service.</li>
+  <li><strong>Service (<code>HelpRequestService.java</code>):</strong> Validates business rules (not own request, still open, verified volunteer if Errands/Companionship) inside <code>@Transactional</code>.</li>
+  <li><strong>Repository (<code>HelpRequestRepository.java</code>):</strong> Runs parameterized SQL <code>UPDATE help_requests SET ...</code> via <code>JdbcTemplate</code>.</li>
+  <li><strong>Response:</strong> Java returns updated JSON &rarr; browser updates cards, wallet balance, and shows a friendly toast notification!</li>
+</ol>
+
+<h3>Security Highlights (Easy to Mention in Viva)</h3>
+<ul>
+  <li><strong>BCrypt Password Hashing:</strong> Uses <code>BCryptPasswordEncoder</code> from <code>spring-security-crypto</code>. Even inside MySQL, nobody can read real passwords.</li>
+  <li><strong>Server-Side Role Verification:</strong> Hiding a tab in JS is not security—<code>AuthInterceptor</code> enforces roles on the server and returns HTTP <code>403 Forbidden</code> if an unauthorized user calls Coordinator APIs directly.</li>
+  <li><strong>No Hardcoded Credentials:</strong> Database URL, username, and password are read from environment variables (<code>DB_URL</code>, <code>DB_USERNAME</code>, <code>DB_PASSWORD</code>).</li>
+  <li><strong>HttpOnly Session Cookies:</strong> Protects session IDs from JavaScript access.</li>
+</ul>
+
+<!-- ==================== CHAPTER 9 ==================== -->
+<div class="page-break"></div>
+<h2 class="chapter"><span class="chapter-num">CH 09</span>Simple Project Folder Map (<code>d:\Time_Seva</code>)</h2>
+<table>
+  <tr><th style="width:36%">Path</th><th>What Lives Inside</th></tr>
+  <tr><td><code>database/</code></td><td><code>create-database.sql</code>, <code>schema.sql</code> (7 tables), <code>reset-demo-data.sql</code></td></tr>
+  <tr><td><code>src/main/java/com/timebankseva/model/</code></td><td><code>CommunityMember</code>, <code>SeniorMember</code>, <code>StudentMember</code>, <code>CoordinatorMember</code>, <code>MemberFactory</code>, <code>Auditable</code>, <code>Verifiable</code>, <code>Valuable</code>, <code>Role</code>, <code>RequestCategory</code>, <code>HelpRequest</code>, <code>Wallet</code>, <code>WalletTransaction</code>, <code>Rating</code>, <code>Skill</code></td></tr>
+  <tr><td><code>src/main/java/com/timebankseva/util/</code></td><td><code>AppConstants</code> (<code>final</code>), <code>Result&lt;T&gt;</code> (generic), <code>BackgroundAuditLogger</code> (thread + file I/O)</td></tr>
+  <tr><td><code>src/main/java/com/timebankseva/exception/</code></td><td><code>TimeBankException</code>, <code>BusinessRuleException</code>, <code>UnauthorizedException</code>, <code>GlobalExceptionHandler</code></td></tr>
+  <tr><td><code>src/main/java/com/timebankseva/jdbc/</code></td><td><strong>Pure JDBC:</strong> <code>JdbcDatabaseManager</code>, <code>TimeBankJdbcDao</code></td></tr>
+  <tr><td><code>src/main/java/com/timebankseva/gui/</code></td><td><strong>Java Swing Desktop App:</strong> <code>TimeBankSwingApp.java</code></td></tr>
+  <tr><td><code>src/main/java/com/timebankseva/repository/</code></td><td><code>CrudRepository&lt;T,ID&gt;</code> + 5 Spring <code>JdbcTemplate</code> repositories</td></tr>
+  <tr><td><code>src/main/java/com/timebankseva/service/</code></td><td>Business rules, <code>MatchScoringStrategy</code>, <code>DefaultMatchScoringStrategy</code>, <code>@Transactional</code> wallet escrow, CSV &amp; certificate reports</td></tr>
+  <tr><td><code>src/main/java/com/timebankseva/controller/</code></td><td>8 REST API controllers under <code>/api/**</code></td></tr>
+  <tr><td><code>src/main/java/com/timebankseva/config/</code></td><td><code>AppConfig</code> (BCrypt bean), <code>AuthInterceptor</code>, <code>WebConfig</code>, <code>DatabaseInitializer</code></td></tr>
+  <tr><td><code>src/main/resources/static/</code></td><td>Senior-friendly Web UI (<code>index.html</code>, <code>styles.css</code>, <code>app.js</code>, offline images in <code>images/</code>)</td></tr>
+  <tr><td><code>src/test/java/com/timebankseva/</code></td><td><code>TimeBankDomainTests.java</code> (4 JUnit 5 unit tests)</td></tr>
+  <tr><td><code>docs/</code></td><td><code>PROJECT_REPORT.md</code>, <code>RUBRIC_CHECKLIST.md</code>, and this Viva PDF Guide</td></tr>
+  <tr><td><code>start-local.ps1</code> / <code>start-swing-gui.ps1</code></td><td>One-command PowerShell launchers for the Web App and Swing GUI</td></tr>
+</table>
+
+<!-- ==================== CHAPTER 10 ==================== -->
+<h2 class="chapter"><span class="chapter-num">CH 10</span>25 Likely Teacher Viva Questions &amp; Ready Answers</h2>
+
+<div class="qa"><strong class="q">1. What is the main idea of your project?</strong><span class="a">It&rsquo;s a time-banking platform where students and senior citizens help each other using time instead of money—1 hour equals 1 time credit.</span></div>
+<div class="qa"><strong class="q">2. Why did you build both a Swing GUI and a Web App?</strong><span class="a">The Web App is easy for seniors to open in any browser (with A/A+/A++ font sizing), while the Java Swing GUI satisfies the desktop GUI rubric and showcases pure JDBC and <code>SwingWorker</code>. Both share the exact same MySQL 8 database.</span></div>
+<div class="qa"><strong class="q">3. What is the difference between JDK, JRE, and JVM?</strong><span class="a">JDK is for developing and compiling code (<code>javac</code>). JRE runs Java programs. JVM is the virtual machine inside JRE that actually executes bytecode on any OS.</span></div>
+<div class="qa"><strong class="q">4. Where is abstraction used in your project?</strong><span class="a"><code>CommunityMember</code> is an abstract class with abstract methods <code>getRole()</code>, <code>getRoleBadge()</code>, and <code>getPermissionsSummary()</code>. You cannot instantiate it directly—only its subclasses.</span></div>
+<div class="qa"><strong class="q">5. Where is inheritance used?</strong><span class="a"><code>SeniorMember</code>, <code>StudentMember</code>, and <code>CoordinatorMember</code> all extend <code>CommunityMember</code> to reuse common member fields and logic.</span></div>
+<div class="qa"><strong class="q">6. What is polymorphism? Show an example from your code.</strong><span class="a">Runtime polymorphism: <code>MemberFactory.create(role)</code> returns a <code>CommunityMember</code> reference, and calling <code>canVerifyMembers()</code> returns <code>true</code> for <code>CoordinatorMember</code> and <code>false</code> for others. Compile-time polymorphism: overloaded <code>creditAccount()</code> methods in <code>WalletService</code>.</span></div>
+<div class="qa"><strong class="q">7. What is the difference between method overloading and method overriding?</strong><span class="a">Overloading = same method name in the <em>same</em> class with different parameters (compile-time). Overriding = child class redefines a <em>parent&rsquo;s</em> method with the same signature (runtime).</span></div>
+<div class="qa"><strong class="q">8. Abstract class vs Interface—why did you use both?</strong><span class="a">An abstract class (<code>CommunityMember</code>) shares common fields (<code>id</code>, <code>name</code>, <code>email</code>) for an &ldquo;IS-A&rdquo; hierarchy. Interfaces (<code>Auditable</code>, <code>Verifiable</code>, <code>Valuable</code>) define &ldquo;CAN-DO&rdquo; capabilities that unrelated classes can implement.</span></div>
+<div class="qa"><strong class="q">9. Where did you use <code>static</code> and <code>final</code>?</strong><span class="a"><code>AppConstants</code> is a <code>final</code> class with <code>static final</code> constants (like <code>WELCOME_CREDITS</code>). <code>CommunityMember</code> has a <code>static</code> instance counter and a <code>final</code> template method <code>getMemberCardSummary()</code>.</span></div>
+<div class="qa"><strong class="q">10. What is encapsulation?</strong><span class="a">Wrapping data (<code>private</code> fields) and methods together so fields can only be accessed safely through getters/setters—protecting data integrity.</span></div>
+<div class="qa"><strong class="q">11. Why did you use JDBC instead of Hibernate/JPA?</strong><span class="a">Our subject focuses on direct JDBC connectivity, SQL queries, and transaction control. Writing SQL explicitly with <code>PreparedStatement</code> also gives full transparency and performance control.</span></div>
+<div class="qa"><strong class="q">12. What is <code>PreparedStatement</code> and why is it better than <code>Statement</code>?</strong><span class="a"><code>PreparedStatement</code> pre-compiles SQL and uses <code>?</code> placeholders for user inputs, which prevents SQL Injection attacks and improves performance.</span></div>
+<div class="qa"><strong class="q">13. How do you ensure credits are never lost during a transfer?</strong><span class="a">We use database transactions (<code>setAutoCommit(false)</code> + <code>commit()</code>/<code>rollback()</code> in pure JDBC, and <code>@Transactional</code> in Spring) plus <code>FOR UPDATE</code> row locks. If any step fails, everything rolls back.</span></div>
+<div class="qa"><strong class="q">14. What are the 7 tables in your database?</strong><span class="a"><code>users</code>, <code>skills</code>, <code>member_skills</code>, <code>help_requests</code>, <code>wallets</code>, <code>wallet_transactions</code>, and <code>ratings</code>.</span></div>
+<div class="qa"><strong class="q">15. How do you prevent duplicate demo data on restart?</strong><span class="a"><code>DatabaseInitializer</code> checks <code>userRepository.countAll() &gt; 0</code>; if data already exists, it skips seeding.</span></div>
+<div class="qa"><strong class="q">16. Why do you use <code>SwingWorker</code> in the Swing GUI?</strong><span class="a">Swing&rsquo;s UI runs on the Event Dispatch Thread (EDT). If SQL runs on the EDT, the window freezes. <code>SwingWorker</code> runs JDBC in a background thread and updates <code>JTable</code> safely on the EDT.</span></div>
+<div class="qa"><strong class="q">17. Where else is multithreading used?</strong><span class="a"><code>BackgroundAuditLogger</code> uses an <code>ExecutorService</code> single daemon thread to append audit events to <code>logs/timebank-audit.log</code> asynchronously.</span></div>
+<div class="qa"><strong class="q">18. What custom exceptions did you create?</strong><span class="a"><code>TimeBankException</code> (base), <code>BusinessRuleException</code> (duration limits, verification rules, self-accept), and <code>UnauthorizedException</code> (login/role violations).</span></div>
+<div class="qa"><strong class="q">19. What is the difference between checked and unchecked exceptions?</strong><span class="a">Checked exceptions (like <code>SQLException</code>, <code>IOException</code>) must be handled or declared with <code>throws</code>. Unchecked exceptions (subclasses of <code>RuntimeException</code>, like our <code>TimeBankException</code>) represent runtime/business errors.</span></div>
+<div class="qa"><strong class="q">20. Where did you use Generics?</strong><span class="a">In <code>CrudRepository&lt;T, ID&gt;</code> and <code>Result&lt;T&gt;</code> for compile-time type safety without casting.</span></div>
+<div class="qa"><strong class="q">21. How does the matching algorithm work?</strong><span class="a"><code>DefaultMatchScoringStrategy</code> scores each open request out of 100: Base 20 + Same Area (+35) + Matching Skill Category (+35) + Exact/Upcoming Date (+10/+5), then sorts highest first.</span></div>
+<div class="qa"><strong class="q">22. How are passwords stored securely?</strong><span class="a">Hashed with BCrypt (<code>BCryptPasswordEncoder</code>) which adds a random salt. Plain-text passwords are never saved in MySQL or returned in JSON.</span></div>
+<div class="qa"><strong class="q">23. What prevents an unverified student from accepting an Errands request?</strong><span class="a">Both the service layer (<code>HelpRequestService</code>) and pure JDBC DAO (<code>TimeBankJdbcDao</code>) check <code>RequestCategory.requiresVerifiedVolunteer()</code> and throw <code>BusinessRuleException</code> if <code>!volunteer.isVerified()</code>.</span></div>
+<div class="qa"><strong class="q">24. Why does Digital Help have a 2-hour cap while others allow 4 hours?</strong><span class="a">Screen/tech learning can be tiring for senior citizens, so keeping Digital Help sessions shorter (0.5–2.0 hrs) makes exchanges relaxed and effective.</span></div>
+<div class="qa"><strong class="q">25. Where is File I/O used?</strong><span class="a"><code>Files.writeString()</code> exports help requests to CSV (via <code>JFileChooser</code> in Swing and download endpoint in Web) and writes the audit log file.</span></div>
+
+<!-- ==================== CHAPTER 11 ==================== -->
+<div class="page-break"></div>
+<h2 class="chapter"><span class="chapter-num">CH 11</span>Step-by-Step Live Demo Script &amp; Accounts</h2>
+
+<div class="box box-plum">
+  <div class="box-title">Quick Launch Commands (PowerShell in <code>d:\Time_Seva</code>)</div>
+<pre><code># 1. Start the Web Application (http://localhost:8080)
+.\start-local.ps1
+
+# 2. Start the Java Swing Desktop GUI (Pure JDBC)
+.\start-swing-gui.ps1
+
+# 3. Run JUnit 5 Unit Tests (4/4 passing)
+$env:JAVA_HOME = 'C:\Program Files\Java\jdk-27.0.1.0.3'
+&amp; "$env:USERPROFILE\.maven\apache-maven-3.9.9\bin\mvn.cmd" test</code></pre>
+</div>
+
+<h3>Seeded Demo Accounts (Password for ALL: <code>Seva@2026</code>)</h3>
+<table>
+  <tr><th>Member</th><th>Email</th><th>Role</th><th>Verified?</th><th>Best Thing to Demo</th></tr>
+  <tr><td>Meera Deshmukh</td><td><code>meera.senior@timebank.local</code></td><td>SENIOR</td><td>Yes</td><td>Posting a request &amp; held escrow credits</td></tr>
+  <tr><td>Raghavan Nair</td><td><code>raghavan.senior@timebank.local</code></td><td>SENIOR</td><td>Yes</td><td>Confirming completion on an accepted request</td></tr>
+  <tr><td>Aarav Kulkarni</td><td><code>aarav.student@timebank.local</code></td><td>STUDENT</td><td>Yes</td><td>95% match scores, accepting requests, wallet ledger</td></tr>
+  <tr><td>Diya Menon</td><td><code>diya.student@timebank.local</code></td><td>STUDENT</td><td><strong>No</strong></td><td>Blocked from accepting Errands (shows exception!)</td></tr>
+  <tr><td>Ananya Sharma</td><td><code>coordinator@timebank.local</code></td><td>COORDINATOR</td><td>Yes</td><td>Verifying Diya, +2 Pool grant, disputes, CSV &amp; certificate</td></tr>
+</table>
+
+<h3>Your Winning 3-Minute Demo Flow</h3>
+<ol>
+  <li><strong>Open <code>http://localhost:8080</code></strong> &rarr; Show the senior-friendly <strong>A / A+ / A++</strong> buttons, bold graphics, and 4 task photos. Say the 15-second pitch: <em>&ldquo;One hour of help equals one time credit.&rdquo;</em></li>
+  <li><strong>Sign in as Aarav (Verified Student)</strong> &rarr; Show <strong>Browse &amp; Match</strong> (95% match score!), <strong>My Exchanges</strong>, and <strong>Time Wallet</strong> ledger.</li>
+  <li><strong>Sign out &amp; sign in as Diya (Unverified)</strong> &rarr; Try accepting <em>Evening pharmacy &amp; fresh produce pickup</em> &rarr; show the custom <code>BusinessRuleException</code> blocking it safely!</li>
+  <li><strong>Sign in as Ananya (Coordinator)</strong> &rarr; Verify Diya, open <strong>Reports &amp; Certificates</strong>, show CSV export &amp; printable HTML certificate.</li>
+  <li><strong>Open the Java Swing GUI (<code>.\start-swing-gui.ps1</code>)</strong> &rarr; Sign in, show the live MySQL data in <code>JTable</code>, point out the <strong>static OOP member counter</strong>, and show the CSV <code>JFileChooser</code> button.</li>
+  <li><strong>Open <code>logs/timebank-audit.log</code></strong> &rarr; Show that your background <code>ExecutorService</code> thread logged all login/register actions automatically!</li>
+</ol>
+
+<div class="box box-teal" style="margin-top:18px;text-align:center;">
+  <strong style="font-family:Georgia,serif;font-size:12pt;color:#2D1E4F;">&ldquo;Let&rsquo;s make time for each other.&rdquo;</strong><br />
+  <span style="font-size:9pt;color:#4C3F63;">Good luck with your TimeBank Seva presentation! You&rsquo;ve got every concept, file, and answer right here.</span>
+</div>
+
+</body>
+</html>

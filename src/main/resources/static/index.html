@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TimeBank Seva — Let's make time for each other</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;0,9..144,900;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" id="brandLink">
+        <span class="brand-mark">&#9203;</span>
+        <div>
+          <span class="brand-name">TimeBank Seva</span>
+          <span class="brand-tag">&#10024; 1 Hour = 1 Time Credit</span>
+        </div>
+      </a>
+      <nav class="nav-links" id="publicNav">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#both-ways">Both Ways</a>
+        <a href="#categories">Tasks</a>
+        <a href="#trust">Safety</a>
+        <a href="#java-stack">Java Stack</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="a11y-group" title="Adjust text size for comfortable reading">
+          <button type="button" class="a11y-btn active" data-font="normal" aria-label="Normal text">A</button>
+          <button type="button" class="a11y-btn" data-font="lg" aria-label="Larger text">A+</button>
+          <button type="button" class="a11y-btn" data-font="xl" aria-label="Largest text">A++</button>
+        </div>
+        <div id="navActions" style="display:flex;gap:10px;align-items:center;">
+          <button class="btn btn-outline" id="openLoginBtn">Sign In</button>
+          <button class="btn btn-primary" id="openRegisterBtn">Join Free</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Banner -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <!-- LANDING PAGE VIEW -->
+  <main id="landingView">
+    <!-- 1. Hero Section -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">&#129309; Intergenerational Time Exchange</span>
+          <h1>TimeBank Seva</h1>
+          <p class="hero-tagline">&ldquo;Let&rsquo;s make time for each other.&rdquo; &#128155;</p>
+          <p class="hero-quote">
+            &ldquo;A community where kindness has no price, every hour has value, and no generation is ever forgotten.&rdquo;
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-primary btn-lg" id="heroJoinBtn">&#10024; Join Free (+2 Credits)</button>
+            <button class="btn btn-marigold btn-lg" id="heroDemoBtn">&#127919; Try Demo Accounts</button>
+          </div>
+          <div class="hero-metrics" id="publicStats">
+            <div><strong id="statMembers">5+</strong><span>&#127968; Neighbours</span></div>
+            <div><strong>1 hr = 1 cr</strong><span>&#9878;&#65039; Equal Value</span></div>
+            <div><strong>2 Credits</strong><span>&#127873; Welcome Gift</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <span class="sticker sticker-top">&#128155; Zero Money Needed</span>
+          <div class="hero-frame">
+            <img src="/images/hero-intergenerational.jpg" alt="Indian college student and senior citizen sharing time over chai and a smartphone" />
+          </div>
+          <span class="sticker sticker-bottom">&#9203; 1 Hour = 1 Time Credit</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bold Kinetic Marquee Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>&#128241; Digital Help &amp; Safe UPI</span>
+        <span>&#127858; Cooking &amp; Heirloom Recipes</span>
+        <span>&#128717;&#65039; Pharmacy &amp; Grocery Errands</span>
+        <span>&#127807; Morning Park Walks</span>
+        <span>&#128737;&#65039; Coordinator Verified Trust</span>
+        <span>&#128187; Java Swing GUI + Spring Boot + MySQL 8</span>
+        <span>&#128241; Digital Help &amp; Safe UPI</span>
+        <span>&#127858; Cooking &amp; Heirloom Recipes</span>
+        <span>&#128717;&#65039; Pharmacy &amp; Grocery Errands</span>
+        <span>&#127807; Morning Park Walks</span>
+        <span>&#128737;&#65039; Coordinator Verified Trust</span>
+        <span>&#128187; Java Swing GUI + Spring Boot + MySQL 8</span>
+      </div>
+    </div>
+
+    <!-- 2. Introduction -->
+    <section class="section intro-band reveal">
+      <div class="container narrow">
+        <span class="eyebrow">&#128161; Simple Idea</span>
+        <h2>Where every generation has something priceless to give</h2>
+        <p class="lead">
+          Money cannot buy patience, neighbourhood warmth, or lived wisdom. On <strong>TimeBank Seva</strong>, students and senior citizens
+          exchange practical help using <strong>Time Credits</strong>&mdash;where an hour teaching UPI carries the exact same value
+          as an hour learning regional cooking or sharing a morning walk.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. How the Four-Step Exchange Works -->
+    <section id="how-it-works" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">&#128260; Clear &amp; Easy</span>
+          <h2>How the Four-Step Exchange Works</h2>
+        </div>
+        <div class="cycle-diagram">
+          <img src="/images/time-credit-cycle.svg" alt="Four-step time-credit cycle diagram" />
+        </div>
+        <div class="steps-grid">
+          <article class="card">
+            <span class="step-badge">&#128221; Step 01</span>
+            <h3>Post a Request</h3>
+            <p>Pick a category, area, date, and duration (0.5 to 4 hrs). Credits are held safely in escrow until finished.</p>
+          </article>
+          <article class="card">
+            <span class="step-badge">&#129517; Step 02</span>
+            <h3>Smart Match</h3>
+            <p>Volunteers see requests ranked by neighbourhood match, skills, and date right in Java.</p>
+          </article>
+          <article class="card">
+            <span class="step-badge">&#129309; Step 03</span>
+            <h3>Both Confirm</h3>
+            <p>After meeting, both requester and volunteer confirm completion&mdash;protecting fairness for both sides.</p>
+          </article>
+          <article class="card">
+            <span class="step-badge">&#127775; Step 04</span>
+            <h3>Credits Flow</h3>
+            <p>Held credits move straight into the volunteer&rsquo;s wallet, ready to spend on help anytime.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Help Flows Both Ways -->
+    <section id="both-ways" class="section band-peach reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">&#128257; Reciprocity</span>
+          <h2>Help Flows Both Ways</h2>
+        </div>
+        <div class="two-col">
+          <article class="editorial-card">
+            <img src="/images/task-digital-help.jpg" alt="Student volunteer teaching safe UPI and smartphone skills to an elderly neighbour" />
+            <div class="editorial-body">
+              <span class="pill pill-teal">&#127891; Students &rarr; Seniors</span>
+              <h3>Digital Confidence &amp; Tech Ease</h3>
+              <p>Setting up WhatsApp video calls, demonstrating safe UPI payments, backing up family photos, and helping avoid online scams with patience.</p>
+            </div>
+          </article>
+          <article class="editorial-card">
+            <img src="/images/task-wisdom-cooking.jpg" alt="Senior citizen teaching traditional cooking and regional wisdom to a student" />
+            <div class="editorial-body">
+              <span class="pill pill-saffron">&#127775; Seniors &rarr; Students</span>
+              <h3>Wisdom, Recipes &amp; Regional Languages</h3>
+              <p>Teaching conversational Marathi or Malayalam, sharing heirloom kitchen recipes, mentoring young minds, and offering calm life perspective.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Four Categories of Help (Every box has its OWN unique realistic photograph!) -->
+    <section id="categories" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">&#128204; Real Tasks</span>
+          <h2>Four Categories of Help</h2>
+        </div>
+        <div class="cat-grid">
+          <article class="card cat-card">
+            <img class="task-thumb" src="/images/task-digital-help.jpg" alt="Student guiding elder on smartphone for Digital Help" />
+            <h3>&#128241; Digital Help</h3>
+            <p>Smartphones, UPI safety, online forms &amp; cloud backups. Capped at <strong>2.0 hrs</strong> per session so learning stays relaxed.</p>
+            <span class="badge badge-sage">&#9989; Open to all volunteers</span>
+          </article>
+          <article class="card cat-card">
+            <img class="task-thumb" src="/images/task-wisdom-cooking.jpg" alt="Senior sharing cooking and life skills" />
+            <h3>&#127858; Tutoring &amp; Life Skills</h3>
+            <p>Regional languages, cooking, music, and academic mentoring up to <strong>4.0 hrs</strong> per session.</p>
+            <span class="badge badge-sage">&#9989; Open to all volunteers</span>
+          </article>
+          <article class="card cat-card">
+            <img class="task-thumb" src="/images/task-errands.jpg" alt="Student handing groceries and pharmacy pouch to elder" />
+            <h3>&#128717;&#65039; Errands &amp; Essentials</h3>
+            <p>Pharmacy pickups, fresh groceries, and bank visits up to <strong>4.0 hrs</strong>.</p>
+            <span class="badge badge-coral">&#128737;&#65039; Verified volunteers only</span>
+          </article>
+          <article class="card cat-card">
+            <img class="task-thumb" src="/images/task-companionship.jpg" alt="Student walking arm-in-arm with smiling elderly grandfather in park" />
+            <h3>&#127807; Companionship &amp; Walks</h3>
+            <p>Morning park walks, reading newspapers, and friendly tea-time conversation.</p>
+            <span class="badge badge-coral">&#128737;&#65039; Verified volunteers only</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Six Key Innovations -->
+    <section class="section band-teal reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">&#128640; Smart Engineering</span>
+          <h2>Six Key Innovations</h2>
+        </div>
+        <div class="innovations-grid">
+          <div class="innovation"><div class="inn-icon">&#128274;</div><div><strong>1. Held Credit Escrow</strong><p>Credits are reserved when posted and automatically released upon cancellation.</p></div></div>
+          <div class="innovation"><div class="inn-icon">&#129309;</div><div><strong>2. Two-Sided Confirmation</strong><p>Credits transfer only after both requester and volunteer confirm completion.</p></div></div>
+          <div class="innovation"><div class="inn-icon">&#128737;&#65039;</div><div><strong>3. Risk-Tiered Verification</strong><p>Errands and Companionship strictly require Coordinator-verified volunteers.</p></div></div>
+          <div class="innovation"><div class="inn-icon">&#127919;</div><div><strong>4. Skill &amp; Area Matching</strong><p>Java Strategy Pattern scores nearby requests matching your exact skills.</p></div></div>
+          <div class="innovation"><div class="inn-icon">&#127757;</div><div><strong>5. Community Time Pool</strong><p>Coordinators can grant extra credits to seniors or members needing support.</p></div></div>
+          <div class="innovation"><div class="inn-icon">&#128220;</div><div><strong>6. Service Certificates</strong><p>Printable certificates &amp; CSV reports backed directly by MySQL 8 records.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Trust and Safety -->
+    <section id="trust" class="section reveal">
+      <div class="container trust-grid">
+        <img class="trust-photo" src="/images/task-errands.jpg" alt="Trusted verified student helping senior neighbour at home doorway" />
+        <div class="trust-box">
+          <span class="eyebrow">&#128737;&#65039; Community Safeguards</span>
+          <h2>Built Around Trust &amp; Senior Safety</h2>
+          <p>Designed so elderly citizens always feel safe, respected, and heard—with large readable fonts and clear one-click actions.</p>
+          <ul class="trust-list">
+            <li>&#9989; Coordinator-verified badges before home errands or walks</li>
+            <li>&#11088; Two-way peer ratings (1&ndash;5 stars) on every completed session</li>
+            <li>&#9878;&#65039; Fair dispute resolution with automatic escrow refunds</li>
+            <li>&#128272; BCrypt hashed passwords &amp; role-checked server sessions</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic Java Architecture Highlight -->
+    <section id="java-stack" class="section band-peach reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">&#9749; OOP With Java Architecture</span>
+          <h2>Built for Real-World Use &amp; Classroom Evaluation</h2>
+        </div>
+        <div class="java-strip">
+          <div class="java-pill"><span class="big-emoji">&#128421;&#65039;</span><strong>Java Swing Desktop GUI</strong><p class="muted">Full Swing app using <code>SwingWorker</code>, <code>JTable</code> &amp; <code>JFileChooser</code></p></div>
+          <div class="java-pill"><span class="big-emoji">&#128452;&#65039;</span><strong>Pure JDBC + JdbcTemplate</strong><p class="muted">Manual transactions, <code>PreparedStatement</code> &amp; 7 MySQL 8 tables</p></div>
+          <div class="java-pill"><span class="big-emoji">&#129513;</span><strong>Core OOP &amp; Patterns</strong><p class="muted">Inheritance, Interfaces, Factory, Strategy, Generics &amp; Exceptions</p></div>
+          <div class="java-pill"><span class="big-emoji">&#9889;</span><strong>Multithreading &amp; File I/O</strong><p class="muted">Async <code>ExecutorService</code> audit logger &amp; CSV/Certificate exports</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Closing Section -->
+    <section class="section band-closing reveal">
+      <div class="container narrow">
+        <h2>&#128155; Ready to share an hour that matters?</h2>
+        <p>Start with 2 free welcome time credits and explore every feature with our pre-seeded demonstration accounts.</p>
+        <button class="btn btn-marigold btn-lg" id="closingStartBtn">&#10024; Sign In or Create Free Account</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- AUTHENTICATED APPLICATION WORKSPACE -->
+  <main id="appView" class="hidden container app-shell">
+    <div class="workspace-header">
+      <div>
+        <span class="eyebrow" id="wsRoleBadge">Member</span>
+        <h2 id="wsGreeting">Welcome back</h2>
+        <p id="wsPermissions" class="muted"></p>
+      </div>
+      <div class="wallet-pill">
+        <div>
+          <small>Available</small>
+          <strong id="hdrAvailCredits">0.00 cr</strong>
+        </div>
+        <div class="divider"></div>
+        <div>
+          <small>Held</small>
+          <strong id="hdrHeldCredits">0.00 cr</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" id="workspaceTabs">
+      <button class="tab active" data-tab="browse">&#128269; Browse &amp; Match</button>
+      <button class="tab" data-tab="exchanges">&#129309; My Exchanges</button>
+      <button class="tab" data-tab="wallet">&#128176; Time Wallet</button>
+      <button class="tab" data-tab="profile">&#128100; Profile &amp; Skills</button>
+      <button class="tab" data-tab="directory">&#127968; Community</button>
+      <button class="tab hidden" data-tab="coordinator" id="coordTabBtn">&#128737;&#65039; Coordinator</button>
+      <button class="tab" data-tab="reports">&#128202; Reports &amp; Certificates</button>
+    </div>
+
+    <!-- TAB: Browse & Match -->
+    <section id="tab-browse" class="tab-panel active">
+      <div class="panel-bar">
+        <h3>Open &amp; Matched Help Requests</h3>
+        <button class="btn btn-primary" id="openNewRequestBtn">+ Post Help Request</button>
+      </div>
+      <form id="filterForm" class="filter-bar">
+        <select id="filterCategory">
+          <option value="">All Categories</option>
+          <option value="DIGITAL_HELP">Digital Help</option>
+          <option value="TUTORING">Tutoring &amp; Life Skills</option>
+          <option value="ERRANDS">Errands &amp; Essentials</option>
+          <option value="COMPANIONSHIP">Companionship &amp; Walks</option>
+        </select>
+        <input type="text" id="filterArea" placeholder="Area (e.g. Indiranagar)" />
+        <input type="date" id="filterDate" />
+        <input type="text" id="filterKeyword" placeholder="Keyword..." />
+        <button type="submit" class="btn btn-teal">Filter</button>
+        <button type="button" class="btn btn-ghost" id="clearFiltersBtn">Reset</button>
+      </form>
+      <div id="requestsList" class="cards-grid"></div>
+    </section>
+
+    <!-- TAB: My Exchanges -->
+    <section id="tab-exchanges" class="tab-panel hidden">
+      <h3>My Posted &amp; Accepted Exchanges</h3>
+      <div id="myExchangesList" class="cards-grid"></div>
+    </section>
+
+    <!-- TAB: Time Wallet -->
+    <section id="tab-wallet" class="tab-panel hidden">
+      <div class="wallet-summary-grid">
+        <div class="card stat-card"><small>Available Credits</small><strong id="walletAvail">0.00</strong></div>
+        <div class="card stat-card"><small>Held in Escrow</small><strong id="walletHeld">0.00</strong></div>
+      </div>
+      <h3>Transaction Ledger</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Balance After</th><th>Description</th></tr></thead>
+          <tbody id="walletTxBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB: Profile & Skills -->
+    <section id="tab-profile" class="tab-panel hidden">
+      <div class="two-col">
+        <form id="profileForm" class="card form-card">
+          <h3>My Profile</h3>
+          <label>Full Name <input type="text" id="profName" required /></label>
+          <label>Neighbourhood Area <input type="text" id="profArea" required /></label>
+          <label>Phone <input type="text" id="profPhone" /></label>
+          <label>Bio <textarea id="profBio" rows="3"></textarea></label>
+          <button type="submit" class="btn btn-primary">Save Profile</button>
+        </form>
+        <div class="card form-card">
+          <h3>Skills Offered</h3>
+          <div id="mySkillsList" class="chips-wrap"></div>
+          <form id="addSkillForm" class="inline-form">
+            <input type="text" id="newSkillName" placeholder="e.g. Kannada Conversation" required />
+            <select id="newSkillCat">
+              <option value="DIGITAL_HELP">Digital Help</option>
+              <option value="TUTORING">Tutoring</option>
+              <option value="ERRANDS">Errands</option>
+              <option value="COMPANIONSHIP">Companionship</option>
+            </select>
+            <select id="newSkillProf">
+              <option value="INTERMEDIATE">Intermediate</option>
+              <option value="EXPERT">Expert</option>
+              <option value="BEGINNER">Beginner</option>
+            </select>
+            <button type="submit" class="btn btn-teal">Add Skill</button>
+          </form>
+          <hr class="sep" />
+          <h4>Ratings Received</h4>
+          <div id="myRatingsList" class="ratings-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: Community Directory -->
+    <section id="tab-directory" class="tab-panel hidden">
+      <h3>Community Members</h3>
+      <div id="directoryGrid" class="cards-grid"></div>
+    </section>
+
+    <!-- TAB: Coordinator Dashboard -->
+    <section id="tab-coordinator" class="tab-panel hidden">
+      <h3>Coordinator Overview</h3>
+      <div id="coordStatsGrid" class="stats-row"></div>
+      <div class="two-col" style="margin-top:20px;">
+        <div class="card">
+          <h4>Member Verification &amp; Community Pool</h4>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Name</th><th>Role</th><th>Area</th><th>Verified</th><th>Actions</th></tr></thead>
+              <tbody id="coordMembersBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Open Disputes</h4>
+          <div id="coordDisputesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: Reports & Certificates -->
+    <section id="tab-reports" class="tab-panel hidden">
+      <div class="panel-bar">
+        <h3>Community Reports &amp; Certificates</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="/api/reports/export.csv" class="btn btn-marigold">&#128229; Download CSV Export</a>
+          <a href="/api/reports/certificate" target="_blank" class="btn btn-primary">&#128220; My Hours Certificate</a>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h4>Hours by Category</h4>
+          <div class="table-wrap">
+            <table class="data-table"><thead><tr><th>Category</th><th>Sessions</th><th>Hours</th></tr></thead><tbody id="repCatBody"></tbody></table>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Hours by Area</h4>
+          <div class="table-wrap">
+            <table class="data-table"><thead><tr><th>Area</th><th>Sessions</th><th>Hours</th></tr></thead><tbody id="repAreaBody"></tbody></table>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:20px;">
+        <h4>Volunteer Contributions</h4>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Member</th><th>Role</th><th>Area</th><th>Sessions</th><th>Total Hours</th><th>Avg Rating</th><th>Certificate</th></tr></thead>
+            <tbody id="repVolBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>&#9203; TimeBank Seva</strong> &mdash; &ldquo;Let&rsquo;s make time for each other.&rdquo;</div>
+      <div class="muted">OOP with Java &bull; Spring Boot + Java Swing GUI + Pure JDBC + MySQL 8</div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="modal-close" data-close="authModal">&times;</button>
+      <div class="auth-switch">
+        <button class="active" id="tabLoginBtn">Sign In</button>
+        <button id="tabRegisterBtn">Register</button>
+      </div>
+      <form id="loginForm">
+        <label>Email <input type="email" id="loginEmail" required /></label>
+        <label>Password <input type="password" id="loginPassword" required /></label>
+        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+        <div class="demo-box">
+          <small><strong>Quick Demo Sign-In</strong> (Password: <code>Seva@2026</code>):</small>
+          <div class="demo-pills">
+            <button type="button" class="demo-fill" data-email="meera.senior@timebank.local">&#128117; Meera (Senior)</button>
+            <button type="button" class="demo-fill" data-email="aarav.student@timebank.local">&#127891; Aarav (Verified Student)</button>
+            <button type="button" class="demo-fill" data-email="diya.student@timebank.local">&#128218; Diya (Unverified)</button>
+            <button type="button" class="demo-fill" data-email="coordinator@timebank.local">&#128737;&#65039; Ananya (Coordinator)</button>
+          </div>
+        </div>
+      </form>
+      <form id="registerForm" class="hidden">
+        <label>Full Name <input type="text" id="regName" required /></label>
+        <label>Email <input type="email" id="regEmail" required /></label>
+        <label>Password (min 6 chars) <input type="password" id="regPassword" minlength="6" required /></label>
+        <label>Role
+          <select id="regRole">
+            <option value="STUDENT">Student Volunteer</option>
+            <option value="SENIOR">Senior Citizen</option>
+          </select>
+        </label>
+        <label>Neighbourhood Area <input type="text" id="regArea" placeholder="e.g. Indiranagar" required /></label>
+        <label>Short Bio <textarea id="regBio" rows="2"></textarea></label>
+        <button type="submit" class="btn btn-primary btn-full">Create Account (+2 Welcome Credits)</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Post Request Modal -->
+  <div id="requestModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="modal-close" data-close="requestModal">&times;</button>
+      <h3>&#128221; Post a Help Request</h3>
+      <form id="newRequestForm">
+        <label>Title <input type="text" id="reqTitle" required placeholder="e.g. Help with UPI bank app" /></label>
+        <label>Category
+          <select id="reqCategory">
+            <option value="DIGITAL_HELP">Digital Help (max 2.0 hrs)</option>
+            <option value="TUTORING">Tutoring &amp; Life Skills (max 4.0 hrs)</option>
+            <option value="ERRANDS">Errands &amp; Essentials (verified volunteers, max 4.0 hrs)</option>
+            <option value="COMPANIONSHIP">Companionship (verified volunteers, max 4.0 hrs)</option>
+          </select>
+        </label>
+        <label>Area <input type="text" id="reqArea" required /></label>
+        <div class="two-col-sm">
+          <label>Date <input type="date" id="reqDate" required /></label>
+          <label>Duration (hours) <input type="number" id="reqDuration" step="0.5" min="0.5" max="4.0" value="1.0" required /></label>
+        </div>
+        <label>Description <textarea id="reqDesc" rows="3" required></textarea></label>
+        <button type="submit" class="btn btn-primary btn-full">Post Request &amp; Hold Credits</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Rating Modal -->
+  <div id="ratingModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="modal-close" data-close="ratingModal">&times;</button>
+      <h3>&#11088; Rate Completed Exchange</h3>
+      <form id="ratingForm">
+        <input type="hidden" id="rateRequestId" />
+        <label>Score (1 to 5)
+          <select id="rateScore">
+            <option value="5">5 - Wonderful</option>
+            <option value="4">4 - Very Good</option>
+            <option value="3">3 - Good</option>
+            <option value="2">2 - Fair</option>
+            <option value="1">1 - Needs Attention</option>
+          </select>
+        </label>
+        <label>Comment <textarea id="rateComment" rows="3" placeholder="Share a kind note..."></textarea></label>
+        <button type="submit" class="btn btn-primary btn-full">Submit Rating</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

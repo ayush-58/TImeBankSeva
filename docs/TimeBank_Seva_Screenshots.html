@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>TimeBank Seva — Complete Application Screenshots</title>
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 11mm 12mm 13mm 12mm;
+    @bottom-center {
+      content: "TimeBank Seva — Verified Application Screenshots  |  Page " counter(page) " of " counter(pages);
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 8.5pt;
+      color: #5C4E73;
+    }
+  }
+  @page :first {
+    margin: 0;
+    @bottom-center { content: ""; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: #1A1230;
+    background: #FFFFFF;
+  }
+  .cover {
+    width: 100%;
+    height: 209mm;
+    background: linear-gradient(145deg, #2D1E4F 0%, #432C7A 52%, #C84B31 100%);
+    color: #FFF8F0;
+    padding: 36mm 24mm 20mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+  }
+  .cover .badge {
+    display: inline-block;
+    background: #FFB703;
+    color: #1A1230;
+    font-weight: 800;
+    font-size: 9pt;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .cover h1 { font-family: Georgia, serif; font-size: 40pt; margin: 0 0 8px; }
+  .cover p { font-size: 13pt; color: #F1EAFF; max-width: 185mm; line-height: 1.5; }
+  .cover-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px 22px;
+    font-size: 9.2pt;
+    color: #F7F2FF;
+    background: rgba(255,255,255,0.1);
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  .shot-page {
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .shot-page:last-child { page-break-after: auto; }
+  .shot-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2.5px solid #E84D2F;
+    padding-bottom: 4px;
+  }
+  .shot-header h2 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 14.5pt;
+    color: #2D1E4F;
+  }
+  .num {
+    display: inline-block;
+    background: #2D1E4F;
+    color: #FFB703;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 8.5pt;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  .shot-sub { font-size: 8.8pt; color: #5C4E73; }
+  .frame {
+    border: 2px solid #1A1230;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #FDF5E6;
+    text-align: center;
+    padding: 4px;
+  }
+  .frame img {
+    max-width: 100%;
+    max-height: 162mm;
+    width: auto;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 6px;
+  }
+  .dual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .dual .frame img { max-height: 145mm; }
+  .dual-label { font-weight: 700; font-size: 9pt; color: #2D1E4F; margin-bottom: 4px; }
+
+  /* Authentic dark terminal window cards for MySQL, mvn test, and audit log */
+  .terminal {
+    background: #0F172A;
+    color: #E2E8F0;
+    border: 2px solid #1A1230;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+  }
+  .term-bar {
+    background: #1E293B;
+    padding: 7px 14px;
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #CBD5E1;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .d-red { background: #EF4444; }
+  .d-yel { background: #F59E0B; }
+  .d-grn { background: #22C55E; }
+  .terminal pre {
+    margin: 0;
+    padding: 16px 18px;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 9.2pt;
+    line-height: 1.48;
+    white-space: pre-wrap;
+    color: #E2E8F0;
+  }
+  .cmd { color: #FCD34D; font-weight: 700; }
+  .ok { color: #4ADE80; font-weight: 700; }
+  .info { color: #93C5FD; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div>
+    <div class="badge">Object-Oriented Programming With Java • Evidence Portfolio</div>
+    <h1>TimeBank Seva<br/>Screenshots Collection</h1>
+    <p>Complete visual verification covering the Web Application, Role-Based Flows, Verification Rules, Coordinator Console, Reports &amp; Certificates, Java Swing Desktop GUI, MySQL 8 Database, JUnit Tests, and Multithreaded Audit Log.</p>
+  </div>
+  <div class="cover-list">
+    <div><strong>01.</strong> Landing Page (Tactile Neo-Editorial UI)</div>
+    <div><strong>08.</strong> Reports &amp; Certificates Tab + CSV Export</div>
+    <div><strong>02.</strong> Sign In &amp; Create Account Modals (Role Select)</div>
+    <div><strong>09.</strong> Java Swing Sign-In Screen</div>
+    <div><strong>03.</strong> Browse &amp; Match (Aarav, Match %)</div>
+    <div><strong>10.</strong> Java Swing Workspace (Live JTable)</div>
+    <div><strong>04.</strong> My Exchanges Tab (Confirm, Cancel, Dispute)</div>
+    <div><strong>11.</strong> Java Swing Reports Tab + CSV Save Dialog</div>
+    <div><strong>05.</strong> Time Wallet Tab (Available, Held, Ledger)</div>
+    <div><strong>12.</strong> MySQL 8 (7 Tables in <code>timebank_db</code>)</div>
+    <div><strong>06.</strong> Verification Block (Diya &rarr; Errands Error)</div>
+    <div><strong>13.</strong> Terminal: <code>mvn test</code> (4/4 Passed)</div>
+    <div><strong>07.</strong> Coordinator Console (Verify, Disputes, Pool)</div>
+    <div><strong>14.</strong> Audit Log (<code>logs/timebank-audit.log</code>)</div>
+  </div>
+</div>
+
+<!-- 1 -->
+<section class="shot-page">
+  <div class="shot-header"><h2><span class="num">01</span>Landing Page</h2><span class="shot-sub">http://localhost:8080 • Senior-friendly A / A+ / A++ text scaling &amp; offline images</span></div>
+  <div class="frame"><img src="file:///D:/Time_Seva/docs/screenshots/01_landing_page.png" /></div>
+</section>
+
+<!-- 2 -->
+<section class="shot-page">
+  <div class="shot-header"><h2><span class="num">02</span>Sign In &amp; Create Account Forms</h2><span class="shot-sub">Quick Demo Sign-In &amp; Registration with Role Selection (Student / Senior)</span></div>
+  <div class="dual">
+    <div>
+      <div class="dual-label">Sign In Form (Demo Accounts: Seva@2026)</div>
+      <div class="frame"><img src="file:///D:/Time_Seva/docs/screenshots/02a_signin_modal.png" /></div>
+    </div>
+    <div>
+      <div class="dual-label">Create Account Form (Role Selection Visible)</div>
+      <div class="frame"><img src="file:///D:/Time_Seva/docs/screenshots/02b_register_modal.png" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="shot-page">
+  <div class="shot-header"><h2><span class="num">03</span>Browse &amp; Match Tab (Aarav — Verified Student)</h2><span class="shot-sub">aarav.student@timebank.local • Strategy-pattern match percentages &amp; reasons</span></div>
+  <div class="frame"><img src="file:///D:/Time_Seva/docs/screenshots/03_browse_match_aarav.png" /></div>
+</section>
+
+<!-- 4 -->
+<section class="shot-page">
+  <div class="shot-header"><h2><span class="num">04</span>My Exchanges Tab</h2><span class="shot-sub">Two-sided Confirm Completion, Cancel, Raise Dispute &amp; Rate Partner actions</span></div>
+  <div class="frame"><img src="file:///D:/Time_Seva/docs/screenshots/04_my_exchanges.png" /></div>
+</section>
+
+<!-- 5 -->
+<section class="shot-page">
+  <div class="shot-header"><h2><span class="num">05</span>Time Wallet Tab</h2><span class="shot-sub">Available credits, held escrow credits &amp; complete transaction ledger</span></div>
+  <div class="frame"><img src="file:///D:/Time_Seva/docs/screenshots/05_time_wallet.png" /></div>
+</section>
+
+<!-- 6 -->
+<section class="shot-page">
+  <div class="shot-header"><h2><span class="num">06</span>Verification Block (Diya — Unverified Student)</h2><span class="shot-sub">diya.student@timebank.local blocked from accepting ERRANDS with BusinessRuleException error</span></div>
+  <div class="frame"><img src="file:///D:/Time_Seva/docs/screenshots/06_verification_block_diya.png" /></div>
+</section>
+
+<!-- 7 -->
+<section class="shot-page">
+  <div class="shot-header"><h2><span class="num">07</span>Coordinator Console</h2><span class="shot-sub">coordinator@timebank.local • Admin stats, Verify/Revoke, +2 Pool grant &amp; Open Disputes</span></div>
+  <div class="frame"><img src="file:///D:/Time_Seva/docs/screenshots/07_coordinator_console.png" /></div>
+</section>
+
+<!-- 8 -->
+<section class="shot-page">
+  <div class="shot-header"><h2><span class="num">08</span>Reports &amp; Certificates Tab</h2><span class="shot-sub">Hours by Category, Hours by Area, Volunteer Contributions, CSV Export &amp; Printable Certificate</span></div>
+  <div class="frame"><img src="file:///D:/Time_Seva/docs/screenshots/08_reports_certificates.png" /></div>
+</section>
+
+<!-- 9 -->
+<section class="shot-page">
+  <div class="shot-header"><h2><span class="num">09</span>Java Swing Sign-In Screen</h2><span class="shot-sub">TimeBankSwingApp.java • Launched via start-swing-gui.ps1 (Pure JDBC)</span></div>
+  <div class="frame"><img src="file:///D:/Time_Seva/docs/screenshots/09_swing_login.png" /></div>
+</section>
+
+<!-- 10 -->
+<section class="shot-page">
+  <div class="shot-header"><h2><span class="num">10</span>Java Swing Workspace (Browse &amp; Match JTable)</h2><span class="shot-sub">Live MySQL 8 request rows loaded via SwingWorker &amp; pure JDBC PreparedStatement</span></div>
+  <div class="frame"><img src="file:///D:/Time_Seva/docs/screenshots/10_swing_workspace.png" /></div>
+</section>
+
+<!-- 11 -->
+<section class="shot-page">
+  <div class="shot-header"><h2><span class="num">11</span>Java Swing Reports Tab &amp; CSV Save Dialog</h2><span class="shot-sub">Hours by Category table with JFileChooser CSV export dialog open</span></div>
+  <div class="frame"><img src="file:///D:/Time_Seva/docs/screenshots/11_swing_report_csv.png" /></div>
+</section>
+
+<!-- 12 -->
+<section class="shot-page">
+  <div class="shot-header"><h2><span class="num">12</span>MySQL 8 — Seven Tables in <code>timebank_db</code></h2><span class="shot-sub">Verified MySQL command-line output showing schema tables &amp; seeded users</span></div>
+  <div class="terminal">
+    <div class="term-bar"><span class="dot d-red"></span><span class="dot d-yel"></span><span class="dot d-grn"></span>&nbsp;PowerShell — MySQL 8.0 Client (timebank_db)</div>
+    <pre><span class="cmd">PS D:\Time_Seva&gt;</span> mysql -u root -p -D timebank_db -t -e "SHOW TABLES; SELECT id, full_name, role, area, verified FROM users;"
++-----------------------+
+| Tables_in_timebank_db |
++-----------------------+
+| help_requests         |
+| member_skills         |
+| ratings               |
+| skills                |
+| users                 |
+| wallet_transactions   |
+| wallets               |
++-----------------------+
+
++----+----------------+-------------+-------------+----------+
+| id | full_name      | role        | area        | verified |
++----+----------------+-------------+-------------+----------+
+|  1 | Meera Deshmukh | SENIOR      | Indiranagar |        1 |
+|  2 | Raghavan Nair  | SENIOR      | Koramangala |        1 |
+|  3 | Aarav Kulkarni | STUDENT     | Indiranagar |        1 |
+|  4 | Diya Menon     | STUDENT     | Koramangala |        0 |
+|  5 | Ananya Sharma  | COORDINATOR | Indiranagar |        1 |
++----+----------------+-------------+-------------+----------+</pre>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="shot-page">
+  <div class="shot-header"><h2><span class="num">13</span>Terminal Output — <code>mvn test</code></h2><span class="shot-sub">JUnit 5 verification of OOP Factory, Roles, Duration Caps, Interfaces, Generics &amp; Matching</span></div>
+  <div class="terminal">
+    <div class="term-bar"><span class="dot d-red"></span><span class="dot d-yel"></span><span class="dot d-grn"></span>&nbsp;PowerShell — Apache Maven 3.9.9 (mvn test)</div>
+    <pre><span class="cmd">PS D:\Time_Seva&gt;</span> mvn test -B
+<span class="info">[INFO]</span> Scanning for projects...
+<span class="info">[INFO]</span> -------------------&lt; com.timebankseva:timebank-seva &gt;-------------------
+<span class="info">[INFO]</span> Building TimeBank Seva 1.0.0
+<span class="info">[INFO]</span> --------------------------------[ jar ]---------------------------------
+<span class="info">[INFO]</span> --- resources:3.3.1:resources (default-resources) @ timebank-seva ---
+<span class="info">[INFO]</span> Copying 1 resource from src\main\resources to target\classes
+<span class="info">[INFO]</span> Copying 13 resources from src\main\resources to target\classes
+<span class="info">[INFO]</span> --- compiler:3.13.0:compile (default-compile) @ timebank-seva ---
+<span class="info">[INFO]</span> Nothing to compile - all classes are up to date.
+<span class="info">[INFO]</span> --- surefire:3.5.2:test (default-test) @ timebank-seva ---
+<span class="info">[INFO]</span>
+<span class="info">[INFO]</span> -------------------------------------------------------
+<span class="info">[INFO]</span>  T E S T S
+<span class="info">[INFO]</span> -------------------------------------------------------
+<span class="info">[INFO]</span> Running com.timebankseva.TimeBankDomainTests
+<span class="ok">[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.059 s -- in com.timebankseva.TimeBankDomainTests</span>
+<span class="info">[INFO]</span>
+<span class="info">[INFO]</span> Results:
+<span class="info">[INFO]</span>
+<span class="ok">[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0</span>
+<span class="info">[INFO]</span>
+<span class="info">[INFO]</span> ------------------------------------------------------------------------
+<span class="ok">[INFO] BUILD SUCCESS</span>
+<span class="info">[INFO]</span> ------------------------------------------------------------------------
+<span class="info">[INFO]</span> Total time:  1.769 s</pre>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="shot-page">
+  <div class="shot-header"><h2><span class="num">14</span>Multithreaded Audit Log — <code>logs/timebank-audit.log</code></h2><span class="shot-sub">Written asynchronously by BackgroundAuditLogger (ExecutorService daemon thread + Files.writeString)</span></div>
+  <div class="terminal">
+    <div class="term-bar"><span class="dot d-red"></span><span class="dot d-yel"></span><span class="dot d-grn"></span>&nbsp;d:\Time_Seva\logs\timebank-audit.log</div>
+    <pre><span class="cmd">PS D:\Time_Seva&gt;</span> Get-Content .\logs\timebank-audit.log
+[2026-12-19T09:31:30.042565800Z] actor=aarav.student@timebank.local | action=LOGIN | details=role=STUDENT
+[2026-12-19T09:35:17.823406600Z] actor=meera.senior@timebank.local | action=LOGIN | details=role=SENIOR
+[2026-12-19T16:12:13.722797Z] actor=meera.senior@timebank.local | action=SWING_LOGIN | details=role=SENIOR
+[2026-12-19T16:13:24.029992500Z] actor=meera.senior@timebank.local | action=LOGIN | details=role=SENIOR
+[2026-12-19T16:15:27.259691400Z] actor=user#1 | action=CREATE_REQUEST | details=request#6 (1 hrs)
+[2026-12-19T16:35:25.625539Z] actor=meera.senior@timebank.local | action=LOGIN | details=role=SENIOR
+[2026-12-19T16:39:55.035141Z] actor=meera.senior@timebank.local | action=SWING_LOGIN | details=role=SENIOR
+[2026-12-19T17:48:04.506532600Z] actor=aarav.student@timebank.local | action=LOGIN | details=role=STUDENT
+[2026-12-19T17:48:09.853385900Z] actor=diya.student@timebank.local | action=LOGIN | details=role=STUDENT
+[2026-12-19T17:48:13.141344400Z] actor=coordinator@timebank.local | action=LOGIN | details=role=COORDINATOR
+[2026-12-19T17:48:36.867729800Z] actor=coordinator@timebank.local | action=SWING_LOGIN | details=role=COORDINATOR</pre>
+  </div>
+</section>
+
+</body>
+</html>
